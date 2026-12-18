@@ -1,6 +1,6 @@
 # Fullback
 
-> Fullback is an AI CRM app for small businesses, on iPhone, Android and the web. It keeps every lead with its source, customers and deals in one place, shows a Today screen of who to follow up first, and has an AI assistant that drafts follow-up messages for the user's approval. Plans: Fullback Basic $54 per month, Fullback Premium $211 per month (USD). Payments are processed by Paddle.com as Merchant of Record.
+> Fullback is an AI CRM app for small businesses, on iPhone, Android and the web. It keeps every lead with its source, customers and deals in one place, shows a Today screen of who to follow up first, and has an AI assistant that drafts follow-up messages for the user's approval. Plans: Fullback Basic $54 per month, Fullback Premium $211 per month, Fullback Own $995 one time for a license on the customer's own server (USD). Payments are processed by Paddle.com as Merchant of Record.
 
 ## Product
 - [Home and pricing](https://fullbackapp.com/): features, product films, plans, FAQ
@@ -15,3 +15,7 @@
 
 ## Contact
 - hello@fullbackapp.com
+
+## Field App
+
+- [Field App](https://fullbackapp.com/field-app.html): job scheduling, quotes, route planning, recurring contracts and invoicing app for home service companies (cleaning, pest control, AC, plumbing, handyman). Field App Basic $54 per month, Field App Premium $211 per month (USD), sold through Paddle.com.
