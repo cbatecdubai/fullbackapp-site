@@ -1,0 +1,17 @@
+# Fullback
+
+> Fullback is an AI CRM app for small businesses, on iPhone, Android and the web. It keeps every lead with its source, customers and deals in one place, shows a Today screen of who to follow up first, and has an AI assistant that drafts follow-up messages for the user's approval. Plans: Fullback Basic $54 per month, Fullback Premium $211 per month (USD). Payments are processed by Paddle.com as Merchant of Record.
+
+## Product
+- [Home and pricing](https://fullbackapp.com/): features, product films, plans, FAQ
+- [AI CRM for small business](https://fullbackapp.com/ai-crm.html): what an AI CRM is and what Fullback's AI does
+- [Real estate CRM app](https://fullbackapp.com/real-estate-crm.html): lead sources, viewings, pipeline for agents and agencies
+- [Lead follow-up app](https://fullbackapp.com/lead-follow-up.html): fast first reply and dated next steps on every lead
+
+## Policies
+- [Terms and Conditions](https://fullbackapp.com/terms.html)
+- [Refund Policy](https://fullbackapp.com/refund.html)
+- [Privacy Policy](https://fullbackapp.com/privacy.html)
+
+## Contact
+- hello@fullbackapp.com
