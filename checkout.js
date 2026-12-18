@@ -1,14 +1,12 @@
-/* Fullback checkout. Paddle.js overlay checkout.
-   At deploy, set TOKEN to the live client-side token from Paddle > Developer tools > Authentication,
-   and set the two live price ids. Until then the buttons open an email to us. */
+/* Fullback checkout: Paddle.js overlay. The token is Paddle's client-side token, made to be public in web pages. */
 (function(){
-var TOKEN="";                 /* live client-side token, set at deploy */
-var PRICES={basic:"",premium:""}; /* live price ids (pri_...), set at deploy */
+var TOKEN="live_98987f4ca053ea8018888fad46c";
+var PRICES={basic:"pri_01m9rwjfz8rkk8wz4n4tazpvzf",premium:"pri_01m9rwjhea5qg3q2bnj9s078ed"};
 var btns=document.querySelectorAll("[data-plan]");
 function fallback(p){location.href="mailto:hello@fullbackapp.com?subject="+encodeURIComponent("Fullback "+p+" plan")}
-if(!TOKEN){[].forEach.call(btns,function(b){b.onclick=function(){fallback(b.dataset.plan)}});return}
+[].forEach.call(btns,function(b){b.onclick=function(){fallback(b.dataset.plan)}});
 var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";s.onload=function(){
-  Paddle.Initialize({token:TOKEN});
-  [].forEach.call(btns,function(b){b.onclick=function(){var id=PRICES[b.dataset.plan];if(!id)return fallback(b.dataset.plan);Paddle.Checkout.open({items:[{priceId:id,quantity:1}]})}});
+  try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:"en",successUrl:"https://fullbackapp.com/welcome.html"}}})}catch(e){return}
+  [].forEach.call(btns,function(b){b.onclick=function(){var id=PRICES[b.dataset.plan];if(!id)return fallback(b.dataset.plan);Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:{plan:b.dataset.plan,source:"fullbackapp.com"}})}});
 };document.head.appendChild(s);
 })();
