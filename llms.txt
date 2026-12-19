@@ -4,6 +4,7 @@
 
 ## Product
 - [Home and pricing](https://fullbackapp.com/): features, product films, plans, FAQ
+- [Français](https://fullbackapp.com/fr.html) and [العربية](https://fullbackapp.com/ar.html): the same page in French and Gulf Arabic
 - [AI CRM for small business](https://fullbackapp.com/ai-crm.html): what an AI CRM is and what Fullback's AI does
 - [Real estate CRM app](https://fullbackapp.com/real-estate-crm.html): lead sources, viewings, pipeline for agents and agencies
 - [Lead follow-up app](https://fullbackapp.com/lead-follow-up.html): fast first reply and dated next steps on every lead

@@ -7,7 +7,7 @@ function fallback(p){location.href="mailto:hello@fullbackapp.com?subject="+encod
 [].forEach.call(btns,function(b){b.onclick=function(){fallback(b.dataset.plan)}});
 var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";s.onload=function(){
   var plan="";var LANG=(document.documentElement.lang||"en").slice(0,2);
-  try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:LANG==="ar"?"ar":"en"}},eventCallback:function(ev){
+  try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:LANG==="ar"||LANG==="fr"?LANG:"en"}},eventCallback:function(ev){
     if(!ev||ev.name!=="checkout.completed")return;var d=ev.data||{},t=d.totals||{};
     var txn=d.transaction_id||"",email=(d.customer&&d.customer.email)||"";
     var next=function(){location.href="https://fullbackapp.com/welcome.html?plan="+encodeURIComponent(plan)+"&txn="+encodeURIComponent(txn)+"&lang="+LANG};
