@@ -166,3 +166,4 @@ summary{min-height:32px}
 [lang=ar] body,[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .lead,[lang=ar] .btn,[lang=ar] .tag{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;letter-spacing:0}[lang=ar] h1,[lang=ar] h2{line-height:1.25}[lang=ar] .price{font-family:"Inter Tight",sans-serif}[lang=ar] .price small{font-family:"IBM Plex Sans Arabic",sans-serif}
 .fctl{bottom:-60px;left:0;right:0}.film:has(.fctl:not([hidden])){margin-bottom:60px}
 .meta span:before{margin-right:0;margin-inline-end:8px}
+.plan .tri{font:600 14px Inter,sans-serif;color:var(--gold);margin:8px 0 0}.plan .tri[hidden]{display:none}[dir=rtl] .tri{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}

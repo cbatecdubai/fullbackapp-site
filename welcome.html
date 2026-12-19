@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome to Fullback</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css?v=9"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><script src="/ads.js?v=2"></script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome to Fullback</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css?v=10"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><script src="/ads.js?v=2"></script>
 <style>.wl{max-width:720px;margin:0 auto}.wl h1{text-align:center}.wl>.lead{text-align:center;margin:0 auto 36px}.ws{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line)}.ws b.n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 16px Inter,sans-serif}.ws h2{font-size:clamp(20px,2.2vw,24px);margin:4px 0 8px}.ws p{color:var(--mute);margin:0 0 14px}.dl{display:flex;flex-wrap:wrap;gap:10px}.dl a.me{outline:2px solid var(--gold);outline-offset:2px}[dir=rtl] .ws{direction:rtl}</style></head><body>
 <main class="band"><div class="wl" id="wl">
 <h1 id="h">You're in. Welcome to Fullback.</h1>
@@ -11,22 +11,29 @@
 /* After a Paddle payment (19 Dec 2026). Every buyer, Own and Field App included, fills the one set-up form, so his
    phone and business land on his ERP lead: that is what builds his workspace from his industry template (or books the
    Own install). Basic gets our team's 5 minute setup call, Premium and Own book the founder's setup call (Daly 19 Dec). */
-var q=new URLSearchParams(location.search),plan=(q.get("plan")||"").replace(/[^a-z]/g,""),txn=(q.get("txn")||"").replace(/[^A-Za-z0-9_]/g,"").slice(0,40),L=q.get("lang")==="ar"?"ar":"en";
+var q=new URLSearchParams(location.search),plan=(q.get("plan")||"").replace(/[^a-z]/g,""),txn=(q.get("txn")||"").replace(/[^A-Za-z0-9_]/g,"").slice(0,40),L=q.get("lang")==="ar"?"ar":q.get("lang")==="fr"?"fr":"en";
+var tri=/^\d{1,2}$/.test(q.get("trial")||"")?+q.get("trial"):0,when=new Date(Date.now()+tri*864e5).toLocaleDateString(L==="ar"?"ar-AE":L==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"long"});
 function $(i){return document.getElementById(i)}
 var own=plan==="own",field=plan.indexOf("field")===0,founder=own||plan.indexOf("premium")>=0;
-var T={en:{h:field?"You're in. Welcome to Field App.":"You're in. Welcome to Fullback.",sub:"Your payment went through. Paddle.com, our reseller, emails your receipt.",
+var T={en:{h:field?"You're in. Welcome to Field App.":"You're in. Welcome to Fullback.",sub:tri?"Your 7 free days start now. Your first payment of $54 is on "+when+", and you can cancel before then. Paddle.com, our reseller, emails you the details.":"Your payment went through. Paddle.com, our reseller, emails your receipt.",
  s1t:own?"Send us your details for the install":"Set up your workspace",
  s1p:own?"One minute. We use them to plan the install on your own server with you. Your 30 days of the Elite assistant start once it is running.":"One minute. Tell us your business and your workspace is built for it. Your sign-in link arrives by email.",
  s1b:own?"Send my details":"Set up my workspace",s2t:"Get the app",s2p:field?"Sign in on your iPhone with the link from your email.":"Sign in with the link from your email, on your phone and your computer.",ios:"iPhone",and:"Android",dsk:"Computer",
  s3t:founder?"Your setup call":"Your 5 minute setup call",s3p:own?"Book a time and we go through the install with you.":founder?"Pick a time with Daly, the founder. He sets up your system with you and your team.":"Our team calls you in your working hours, checks the app is installed and walks you through your first screen.",s3b:own?"Book the install call":"Book my setup call"},
-ar:{h:field?"تم الاشتراك. مرحباً بك في Field App.":"تم الاشتراك. مرحباً بك في Fullback.",sub:"تمت عملية الدفع. يرسل لك Paddle.com، الموزّع المعتمد، الإيصال بالبريد.",
+fr:{h:field?"C'est fait. Bienvenue sur Field App.":"C'est fait. Bienvenue sur Fullback.",sub:tri?"Vos 7 jours gratuits commencent maintenant. Votre premier paiement de 54 $ est le "+when+", et vous pouvez arrêter avant. Paddle.com, notre revendeur, vous envoie les détails par e-mail.":"Votre paiement est passé. Paddle.com, notre revendeur, vous envoie le reçu par e-mail.",
+ s1t:own?"Envoyez-nous vos informations pour l'installation":"Préparez votre espace",
+ s1p:own?"Une minute. Elles servent à planifier l'installation sur votre propre serveur avec vous. Vos 30 jours de l'assistant Elite commencent quand il tourne.":"Une minute. Dites-nous votre activité et votre espace est préparé pour elle. Votre lien de connexion arrive par e-mail.",
+ s1b:own?"Envoyer mes informations":"Préparer mon espace",s2t:"Installez l'application",s2p:field?"Connectez-vous sur votre iPhone avec le lien reçu par e-mail.":"Connectez-vous avec le lien reçu par e-mail, sur votre téléphone et votre ordinateur.",ios:"iPhone",and:"Android",dsk:"Ordinateur",
+ s3t:founder?"Votre appel de mise en place":"Votre appel de 5 minutes",s3p:own?"Choisissez un créneau et nous faisons l'installation avec vous.":founder?"Choisissez un créneau avec Daly, le fondateur. Il prépare votre système avec vous et votre équipe.":"Notre équipe vous appelle pendant vos heures de travail, vérifie que l'application est installée et vous montre votre premier écran.",s3b:own?"Réserver l'installation":"Réserver mon appel"},
+ar:{h:field?"تم الاشتراك. مرحباً بك في Field App.":"تم الاشتراك. مرحباً بك في Fullback.",sub:tri?"بدأت أيامك السبعة المجانية. أول دفعة 54 دولاراً في "+when+"، ويمكنك الإلغاء قبلها. يرسل لك Paddle.com، الموزّع المعتمد، التفاصيل بالبريد.":"تمت عملية الدفع. يرسل لك Paddle.com، الموزّع المعتمد، الإيصال بالبريد.",
  s1t:own?"أرسل لنا بياناتك للتثبيت":"جهّز مساحة عملك",
  s1p:own?"دقيقة واحدة. نستخدمها لنحدد معك موعد التثبيت على خادمك الخاص. تبدأ 30 يوماً من مساعد Elite عند التشغيل.":"دقيقة واحدة. أخبرنا بنشاطك ونجهّز مساحة عملك على مقاسه. يصلك رابط الدخول بالبريد.",
  s1b:own?"أرسل بياناتي":"جهّز مساحتي",s2t:"حمّل التطبيق",s2p:field?"ادخل على آيفون برابط البريد.":"ادخل برابط البريد على هاتفك وعلى حاسوبك.",ios:"آيفون",and:"أندرويد",dsk:"الحاسوب",
  s3t:founder?"مكالمة الإعداد":"مكالمة إعداد 5 دقائق",s3p:own?"احجز موعداً ونمر معك على التثبيت.":founder?"اختر موعداً مع دالي، المؤسس. يجهز نظامك معك ومع فريقك.":"يتصل بك فريقنا خلال ساعات عملك، يتأكد من تثبيت التطبيق ويرافقك في أول شاشة.",s3b:own?"احجز مكالمة التثبيت":"احجز مكالمة الإعداد"}}[L];
 for(var k in T){var e=$(k);if(e)e.textContent=T[k]}
+if(L==="fr")document.documentElement.lang="fr";
 if(L==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}
-$("s1b").href="https://talentalliancehub.com/"+(L==="ar"?"ar/":"")+"app?ref="+encodeURIComponent("paid-"+(plan||"plan")+(txn?"-"+txn:""));
+$("s1b").href="https://talentalliancehub.com/"+(L==="en"?"":L+"/")+"app?ref="+encodeURIComponent("paid-"+(plan||"plan")+(txn?"-"+txn:""));
 if(field){$("ios").href="https://apps.apple.com/app/id6834166475";$("and").style.display="none";$("dsk").style.display="none"}
 if(own){$("s2").style.display="none";$("s3").querySelector("b").textContent="2"}
 if(!founder){$("s3b").style.display="none"}
