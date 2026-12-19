@@ -9,9 +9,11 @@ gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_persona
 gtag("js",new Date());gtag("config",AW);
 if(/[?&]tah_qa=1/.test(location.search)){try{document.cookie="tah_qa=1;path=/;max-age=31536000"}catch(e){}}
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+AW;document.head.appendChild(s);
-window.fbPurchase=function(d){ /* d: {value, currency, txn, email, plan} */
-  if(/(^|; )tah_qa=1/.test(document.cookie))return; /* our own test traffic is never a sale */
+window.fbPurchase=function(d,done){ /* d: {value, currency, txn, email, plan}; done runs once the hit has left (or at once) */
+  var fired=false,go=function(){if(!fired){fired=true;if(done)done()}};
+  if(/(^|; )tah_qa=1/.test(document.cookie))return go(); /* our own test traffic is never a sale */
   try{if(d.email)gtag("set","user_data",{email:d.email});
-  gtag("event","conversion",{send_to:AW+"/2r0xCOPXzM8dELfy-alF",value:d.value||0,currency:d.currency||"USD",transaction_id:d.txn||""});}catch(e){}
+  gtag("event","conversion",{send_to:AW+"/2r0xCOPXzM8dELfy-alF",value:d.value||0,currency:d.currency||"USD",transaction_id:d.txn||"",event_callback:go,event_timeout:1500});}catch(e){go()}
+  setTimeout(go,1800);
 };
 })();

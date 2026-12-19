@@ -10,8 +10,9 @@ var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/p
   try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:LANG==="ar"?"ar":"en"}},eventCallback:function(ev){
     if(!ev||ev.name!=="checkout.completed")return;var d=ev.data||{},t=d.totals||{};
     var txn=d.transaction_id||"",email=(d.customer&&d.customer.email)||"";
-    if(window.fbPurchase)window.fbPurchase({value:Number(t.total||0),currency:d.currency_code||"USD",txn:txn,email:email,plan:plan});
-    setTimeout(function(){location.href="https://fullbackapp.com/welcome.html?plan="+encodeURIComponent(plan)+"&txn="+encodeURIComponent(txn)+"&lang="+LANG},900);
+    var next=function(){location.href="https://fullbackapp.com/welcome.html?plan="+encodeURIComponent(plan)+"&txn="+encodeURIComponent(txn)+"&lang="+LANG};
+    /* the sale is counted in Google Ads before the page changes, never lost to the redirect */
+    if(window.fbPurchase)window.fbPurchase({value:Number(t.total||0),currency:d.currency_code||"USD",txn:txn,email:email,plan:plan},next);else next();
   }})}catch(e){return}
   [].forEach.call(btns,function(b){b.onclick=function(){var id=PRICES[b.dataset.plan];if(!id)return fallback(b.dataset.plan);plan=b.dataset.plan;var q=new URLSearchParams(location.search),cd={plan:plan,source:location.hostname+location.pathname};["gclid","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k)||(function(){try{return sessionStorage.getItem("fb_"+k)||""}catch(e){return ""}})();if(v)cd[k]=v.slice(0,120)});Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:cd})}});
 };document.head.appendChild(s);
