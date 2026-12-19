@@ -2,11 +2,17 @@
 (function(){
 var TOKEN="live_98987f4ca053ea8018888fad46c";
 var PRICES={basic:"pri_01m9rwjfz8rkk8wz4n4tazpvzf",premium:"pri_01m9rwjhea5qg3q2bnj9s078ed",own:"pri_01ma5s3emeb1wdc3acz1n5s7wy",fieldbasic:"pri_01ma5s7cr2195h5w0zk6h87y32",fieldpremium:"pri_01ma5s8srxcmhbwp96zhgx8jb7"};
-var btns=document.querySelectorAll("[data-plan]");
+var btns=document.querySelectorAll("[data-plan]");(function(){var q=new URLSearchParams(location.search);["gclid","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k);if(v)try{sessionStorage.setItem("fb_"+k,v)}catch(e){}})})();
 function fallback(p){location.href="mailto:hello@fullbackapp.com?subject="+encodeURIComponent("Fullback "+p+" plan")}
 [].forEach.call(btns,function(b){b.onclick=function(){fallback(b.dataset.plan)}});
 var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";s.onload=function(){
-  try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:"en",successUrl:"https://fullbackapp.com/welcome.html"}}})}catch(e){return}
-  [].forEach.call(btns,function(b){b.onclick=function(){var id=PRICES[b.dataset.plan];if(!id)return fallback(b.dataset.plan);Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:{plan:b.dataset.plan,source:location.hostname+location.pathname},settings:{successUrl:"https://fullbackapp.com/welcome.html?plan="+b.dataset.plan}})}});
+  var plan="";var LANG=(document.documentElement.lang||"en").slice(0,2);
+  try{Paddle.Initialize({token:TOKEN,checkout:{settings:{displayMode:"overlay",theme:"light",locale:LANG==="ar"?"ar":"en"}},eventCallback:function(ev){
+    if(!ev||ev.name!=="checkout.completed")return;var d=ev.data||{},t=d.totals||{};
+    var txn=d.transaction_id||"",email=(d.customer&&d.customer.email)||"";
+    if(window.fbPurchase)window.fbPurchase({value:Number(t.total||0),currency:d.currency_code||"USD",txn:txn,email:email,plan:plan});
+    setTimeout(function(){location.href="https://fullbackapp.com/welcome.html?plan="+encodeURIComponent(plan)+"&txn="+encodeURIComponent(txn)+"&lang="+LANG},900);
+  }})}catch(e){return}
+  [].forEach.call(btns,function(b){b.onclick=function(){var id=PRICES[b.dataset.plan];if(!id)return fallback(b.dataset.plan);plan=b.dataset.plan;var q=new URLSearchParams(location.search),cd={plan:plan,source:location.hostname+location.pathname};["gclid","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k)||(function(){try{return sessionStorage.getItem("fb_"+k)||""}catch(e){return ""}})();if(v)cd[k]=v.slice(0,120)});Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:cd})}});
 };document.head.appendChild(s);
 })();
