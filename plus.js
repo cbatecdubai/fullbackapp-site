@@ -30,7 +30,7 @@ var yearly=function(){var b=document.querySelector('[data-period="year"]');retur
   function draw(){var Y=yearly()&&y,parts=[];
     if(Y&&m)parts.push(W.eq.replace("{m}",money(y/12)).replace("{s}",money(m*12-y)));
     var base=once||(Y?y:m),per=once?W.o:Y?W.y:W.m;
-    if(cur&&base)parts.push(W.about+local(base)+" "+per+", "+W.usd+".");
+    if(cur&&base)parts.push(W.about+local(base)+" "+per+(L==="ar"?"، ":", ")+W.usd+".");
     hint.textContent=parts.join(" ");hint.hidden=!parts.length}
   draw();[].forEach.call(document.querySelectorAll("[data-period]"),function(b){b.addEventListener("click",function(){setTimeout(draw,0)})});
   var btn=card.querySelector("[data-plan]"),p=btn&&btn.dataset.plan,ul=card.querySelector("ul");
