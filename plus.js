@@ -18,7 +18,7 @@ var W={en:{m:"a month",y:"a year",o:"once",usd:"charged in US dollars",about:"Ab
   setup:{basic:"A 5 minute setup call with our team after you pay",premium:"A setup call with Daly, the founder, after you pay"}},
  fr:{m:"par mois",y:"par an",o:"une fois",usd:"facturé en dollars US",about:"Environ ",eq:"Soit {m} par mois. Vous économisez {s} par an.",
   setup:{basic:"Un appel de 5 minutes avec notre équipe pour tout mettre en place",premium:"Un appel de mise en place avec Daly, le fondateur"}},
- ar:{m:"في الشهر",y:"في السنة",o:"مرة وحدة",usd:"والدفع بالدولار الأمريكي",about:"تقريباً ",eq:"يعني {m} في الشهر، وتوفّر {s} في السنة.",
+ ar:{m:"بالشهر",y:"بالسنة",o:"مرة وحدة",usd:"والدفع بالدولار الأمريكي",about:"تقريباً ",eq:"يعني {m} بالشهر، وتوفّر {s} بالسنة.",
   setup:{basic:"مكالمة إعداد 5 دقائق مع فريقنا بعد الدفع",premium:"مكالمة إعداد مع دالي، المؤسس، بعد الدفع"}}}[L];
 function usd(html){var m=/\$([\d,]+)/.exec(html||"");return m?+m[1].replace(/,/g,""):0}
 function money(v){return "$"+num(Math.round(v),0)}
@@ -50,21 +50,21 @@ var Q={en:{open:"Questions?",title:"Quick answers",note:"Automatic helper with s
  fr:{open:"Des questions ?",title:"Réponses rapides",note:"Aide automatique aux réponses fixes, pas une personne. Une personne répond à",close:"Fermer",back:"Autres questions",
   plans:"Voir les offres",items:[
   ["price","Combien ça coûte ?",function(){return "Basic coûte 54 $ par mois, Premium 211 $ par mois, et Own 995 $ une seule fois."+(cur?" Soit environ "+local(54)+", "+local(211)+" et "+local(995)+".":"")+" À l’année, 2 mois sont offerts. Les prix incluent les taxes là où elles s’appliquent, et vous payez par carte ou avec les moyens affichés au paiement."}],
-  ["which","Basic ou Premium ?","Avec Basic, l’assistant rédige vos relances et vous les envoyez. Avec Premium, vous dites oui et l’assistant le fait : il déplace l’affaire et crée la tâche. Premium a aussi notre modèle d’assistant le plus fort, une assistance prioritaire et un point mensuel sur vos réglages."],
+  ["which","Basic ou Premium ?","Avec Basic, l’assistant rédige vos relances et vous les envoyez. Avec Premium, vous dites oui et l’assistant le fait : il déplace l’affaire et crée la tâche. Premium a aussi notre assistant le plus performant, une assistance prioritaire et un point mensuel sur vos réglages."],
   ["start","En combien de temps je démarre ?","Le jour même. Choisissez votre offre, présentez votre activité dans un court formulaire, et votre espace est préparé pour elle. Votre lien de connexion arrive par e-mail, puis un appel de mise en place avec nous."],
   ["lang","L’application est-elle en français ?","Oui. Quelques libellés s’affichent encore en anglais."],
   ["send","L’assistant envoie-t-il des messages tout seul ?","Non. Il rédige et propose. Vous relisez le message et vous l’envoyez vous-même."],
-  ["cancel","Puis-je arrêter ?","Oui, quand vous voulez, depuis votre compte ou par e-mail. Votre offre reste active jusqu’à la fin du mois ou de l’année déjà payés, et rien n’est prélevé ensuite."],
+  ["cancel","Puis-je arrêter ?","Oui, quand vous voulez, depuis votre compte ou par e-mail. Votre offre reste active jusqu’à la fin de la période déjà payée, et rien n’est prélevé ensuite."],
   ["data","Mes données sont-elles à moi ?","Oui. Vos contacts et vos affaires vous appartiennent, et vous pouvez nous demander un export complet à tout moment."]]},
  ar:{open:"عندك سؤال؟",title:"أجوبة سريعة",note:"مساعد تلقائي بأجوبة جاهزة، مو شخص. يرد عليك شخص على",close:"إغلاق",back:"أسئلة ثانية",
   plans:"شوف الباقات",items:[
-  ["price","كم السعر؟",function(){return "الأساسية 54 دولار في الشهر، والمميزة 211 دولار في الشهر، وملكك 995 دولار مرة وحدة."+(cur?" يعني تقريباً "+local(54)+" و"+local(211)+" و"+local(995)+".":"")+" والاشتراك السنوي فيه شهرين مجاناً. الأسعار تشمل الضريبة وين ما تنطبق، وتدفع بالبطاقة أو بالطرق اللي تظهر لك عند الدفع."}],
-  ["which","الأساسية ولا المميزة؟","في الأساسية المساعد يكتب لك المتابعة وأنت ترسلها. في المميزة تقول نعم والمساعد ينفّذ: ينقل الصفقة ويضيف المهمة. والمميزة فيها أقوى نموذج مساعد عندنا، وأولوية في الدعم، ومراجعة شهرية لإعداداتك."],
+  ["price","كم السعر؟",function(){return "الأساسية 54 دولار بالشهر، والمميزة 211 دولار بالشهر، وملكك 995 دولار مرة وحدة."+(cur?" يعني تقريباً "+local(54)+" و"+local(211)+" و"+local(995)+".":"")+" والاشتراك السنوي فيه شهرين مجاناً. الأسعار تشمل الضريبة وين ما تنطبق، وتدفع بالبطاقة أو بالطرق اللي تطلع لك عند الدفع."}],
+  ["which","الأساسية ولا المميزة؟","في الأساسية المساعد يكتب لك المتابعة وأنت ترسلها. في المميزة تقول تم والمساعد ينفّذ: ينقل الصفقة ويضيف المهمة. والمميزة فيها أقوى نموذج مساعد عندنا، وندعمك أول، ونراجع معك إعداداتك كل شهر."],
   ["start","متى أقدر أبدأ؟","في نفس اليوم. اختر باقتك، وعرّفنا على شركتك في نموذج قصير، ونجهّز مساحتك على مقاس شغلك. يوصلك رابط الدخول بالبريد، وبعدها مكالمة إعداد معنا."],
-  ["lang","التطبيق بالعربي؟","نعم. تفتح مساحتك بالإنجليزي أول، ونشغّل لك العربي وقت التجهيز، وفيه كلمات قليلة باقي تظهر بالإنجليزي."],
+  ["lang","التطبيق بالعربي؟","نعم. تفتح مساحتك بالإنجليزي أول، ونشغّل لك العربي وقت التجهيز، وفيه كم كلمة باقي تطلع بالإنجليزي."],
   ["send","هل المساعد يرسل رسائل من نفسه؟","لا. يكتب ويقترح، وأنت تقرا الرسالة وترسلها بنفسك."],
   ["cancel","أقدر أوقف الاشتراك؟","نعم، في أي وقت، من حسابك أو بالإيميل. وتبقى باقتك شغالة لين نهاية الشهر أو السنة اللي دفعتها، وما ينخصم منك شي بعدها."],
-  ["data","بياناتي لمن؟","لك أنت. عملاؤك وصفقاتك ملكك، وتقدر تطلب منا نسخة كاملة في أي وقت."]]}}[L];
+  ["data","بياناتي لمن؟","لك أنت. عملاءك وصفقاتك ملكك، وتقدر تطلب منا نسخة كاملة في أي وقت."]]}}[L];
 var track=function(n,w){if(window.fbTrack)fbTrack(n,w)};
 var box=document.createElement("div");box.className="askq";box.dir=L==="ar"?"rtl":"ltr";
 box.innerHTML='<button type="button" class="askq-b" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span></span></button><div class="askq-p" role="dialog" hidden><div class="askq-h"><b></b><button type="button" class="askq-x"></button></div><div class="askq-c"></div><p class="askq-n"></p></div>';
