@@ -15,7 +15,7 @@ var ARM=(function(){if(!TRIAL_TEST)return "b";var f=Q.get("arm"),m=/(?:^|; )fb_a
 try{document.cookie="fb_arm="+v+";path=/;max-age=7776000;samesite=lax"}catch(e){}return DOOR?"b":v})();
 function arm(){[].forEach.call(document.querySelectorAll("[data-trial]"),function(x){x.hidden=ARM!=="a"||YEAR})}arm();
 function pick(b){var p=b.dataset.plan;return YEAR&&PRICES[p+"year"]?p+"year":p}
-var btns=document.querySelectorAll("[data-plan]");(function(){var q=new URLSearchParams(location.search);["gclid","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k);if(v)try{sessionStorage.setItem("fb_"+k,v)}catch(e){}})})();
+var btns=document.querySelectorAll("[data-plan]");(function(){var q=new URLSearchParams(location.search);["gclid","gbraid","wbraid","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k);if(v)try{sessionStorage.setItem("fb_"+k,v)}catch(e){}})})();
 function fallback(p){location.href="mailto:hello@fullbackapp.com?subject="+encodeURIComponent("Fullback "+p+" plan")}
 [].forEach.call(btns,function(b){b.onclick=function(){fallback(b.dataset.plan)}});
 var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";s.onload=function(){
@@ -27,7 +27,7 @@ var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/p
     /* the sale is counted in Google Ads before the page changes, never lost to the redirect */
     if(window.fbPurchase)window.fbPurchase({value:Number(t.total||0)||(plan==="basic"?54:0),currency:d.currency_code||"USD",txn:txn,email:email,plan:plan},next);else next();
   }})}catch(e){return}
-  function open(p){var id=PRICES[p==="basic"&&ARM==="b"?"basicday1":p];if(!id)return fallback(p);plan=p;var cd={plan:p.replace("year",""),source:location.hostname+location.pathname};if(p==="basic")cd.arm=ARM==="a"?"trial7":"payday1";if(DOOR)cd.door=DOOR;["gclid","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=Q.get(k)||(function(){try{return sessionStorage.getItem("fb_"+k)||""}catch(e){return ""}})();if(v)cd[k]=v.slice(0,120)});Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:cd})}
+  function open(p){var id=PRICES[p==="basic"&&ARM==="b"?"basicday1":p];if(!id)return fallback(p);plan=p;var cd={plan:p.replace("year",""),source:location.hostname+location.pathname};if(p==="basic")cd.arm=ARM==="a"?"trial7":"payday1";if(DOOR)cd.door=DOOR;["gclid","gbraid","wbraid","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=Q.get(k)||(function(){try{return sessionStorage.getItem("fb_"+k)||""}catch(e){return ""}})();if(v)cd[k]=v.slice(0,120)});Paddle.Checkout.open({items:[{priceId:id,quantity:1}],customData:cd})}
   [].forEach.call(btns,function(b){b.onclick=function(){open(pick(b))}});
   var want=Q.get("buy")||"";if(PRICES.hasOwnProperty(want))open(want);
 };document.head.appendChild(s);
