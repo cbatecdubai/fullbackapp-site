@@ -39,11 +39,17 @@ function device(){
 var DIAL = {"Europe/London":44,"Europe/Dublin":353,"Europe/Paris":33,"Europe/Brussels":32,"Europe/Zurich":41,"Europe/Luxembourg":352,"Europe/Berlin":49,"Europe/Madrid":34,"Europe/Rome":39,"Europe/Amsterdam":31,"Europe/Lisbon":351,"Europe/Vienna":43,"Europe/Warsaw":48,"Europe/Stockholm":46,"Europe/Oslo":47,"Europe/Copenhagen":45,"Europe/Istanbul":90,"Asia/Dubai":971,"Asia/Riyadh":966,"Asia/Qatar":974,"Asia/Bahrain":973,"Asia/Kuwait":965,"Asia/Muscat":968,"Asia/Baku":994,"Asia/Karachi":92,"Asia/Kolkata":91,"Asia/Calcutta":91,"Asia/Singapore":65,"Africa/Cairo":20,"Africa/Casablanca":212,"Africa/Algiers":213,"Africa/Tunis":216,"Africa/Lagos":234,"Africa/Johannesburg":27,"Africa/Nairobi":254,"America/New_York":1,"America/Chicago":1,"America/Denver":1,"America/Phoenix":1,"America/Los_Angeles":1,"America/Detroit":1,"America/Toronto":1,"America/Montreal":1,"America/Vancouver":1,"America/Edmonton":1,"America/Winnipeg":1,"America/Halifax":1,"Australia/Sydney":61,"Australia/Melbourne":61,"Australia/Brisbane":61,"Australia/Perth":61,"Pacific/Auckland":64};
 var CODE = ""; try { CODE = String(DIAL[Intl.DateTimeFormat().resolvedOptions().timeZone] || ""); } catch(e){}
 function intl(p){
-  p = p.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+  p = p.replace(/[^\d+]/g, "");
+  /* the box starts with a country code: a full number typed or pasted after it ("+216 +44 7...", "+216 0044 7...") wins */
+  if (p.lastIndexOf("+") > 0) p = p.slice(p.lastIndexOf("+"));
+  var own = "+" + CODE;
+  if (CODE && p.indexOf(own + "00") === 0) p = p.slice(own.length);
   if (p.indexOf("00") === 0) p = "+" + p.slice(2);
-  if (p.charAt(0) !== "+" && CODE) p = p.indexOf(CODE) === 0 && p.length > 10 ? "+" + p : "+" + CODE + (CODE === "39" ? p : p.replace(/^0/, ""));
-  if (CODE && CODE !== "39" && p.indexOf("+" + CODE + "0") === 0) p = "+" + CODE + p.slice(CODE.length + 2);
-  return p;
+  if (!CODE) return p;
+  var rest = p.charAt(0) !== "+" ? p : p.indexOf(own) === 0 ? p.slice(own.length) : null;
+  if (rest === null) return p;                                             /* another country's number, already whole */
+  if (rest.indexOf(CODE) === 0 && rest.length > (/^(65|45|47)$/.test(CODE) ? 9 : 10)) rest = rest.slice(CODE.length);   /* the code typed twice */
+  return own + (CODE === "39" ? rest : rest.replace(/^0/, ""));
 }
 function visit(kind, choice){ try { window.fbVisit.send(kind, choice); } catch(e){} }
 var KEYS = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
