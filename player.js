@@ -4,7 +4,7 @@
 var L=(document.documentElement.lang||"en").slice(0,2);
 var T={en:["Tap to hear","Pause","Play","Sound off","Sound on","Watch again","Where you are in the film"],
 fr:["Touchez pour écouter","Pause","Lecture","Couper le son","Remettre le son","Revoir","Position dans le film"],
-ar:["اضغط للاستماع","إيقاف مؤقت","تشغيل","كتم الصوت","تشغيل الصوت","شاهد مرة ثانية","موضعك في الفيديو"]}[L];
+ar:["اضغط واسمع","إيقاف مؤقت","تشغيل","كتم الصوت","تشغيل الصوت","شوفه مرة ثانية","موضعك في الفيديو"]}[L];
 var I={snd:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5m0-5l-5 5"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14"/>',again:'<path d="M5 12a7 7 0 1 1 2.2 5M5 12V7m0 5h5"/>'};
 function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+"</svg>"}
 var mem={get:function(){try{return sessionStorage.getItem("fbHear")==="1"}catch(e){return false}},set:function(v){try{sessionStorage.setItem("fbHear",v?"1":"0")}catch(e){}}};
