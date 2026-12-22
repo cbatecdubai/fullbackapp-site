@@ -147,7 +147,7 @@ function mount(host){
     fetch(CRM, {method: "POST", body: fd, mode: "no-cors", keepalive: true}).then(function(){
       open.href = STORE[phone]; open.textContent = phone === "iphone" ? S.ios : S.android;
       f.hidden = true; ok.hidden = false; visit("form_sent", phone);
-      if (!QA && window.gtag) try { gtag("event", "generate_lead", {form: "fullback_demo", lang: L}); } catch(e){}
+      if (!QA && window.gtag) try { { gtag("event", "generate_lead", {form: "fullback_demo", lang: L}); gtag("event", "conversion", {send_to: "AW-18610026807/69x8CJ_aytIdELfy-alF"}); } } catch(e){}
     }).catch(function(){ btn.disabled = false; btn.textContent = S.send; bad(S.e_net, "network"); });
   });
 }
