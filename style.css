@@ -168,8 +168,6 @@ summary{min-height:32px}
 .meta span:before{margin-right:0;margin-inline-end:8px}
 .plan .tri{font:600 14px Inter,sans-serif;color:var(--gold);margin:8px 0 0}.plan .tri[hidden]{display:none}[dir=rtl] .tri{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
 /* 20 Dec 2026 audit: quiet demo link, local price, setup call line, Questions helper */
-.ctas .txt{display:inline-flex;align-items:center;min-height:46px;padding:0 6px;color:var(--mute);font-weight:500;font-size:15px;text-underline-offset:4px}.ctas .txt:hover{color:var(--ink)}
-.hero.home .ctas{align-items:center}
 .plan .loc{font-size:13.5px;color:var(--mute);margin:-2px 0 0}.plan.pro .loc{color:#9fb0c8}.plan .loc[hidden]{display:none}
 .plan li.setup span{font-weight:600}
 .askq{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;font-size:15px}
