@@ -19,12 +19,12 @@ var T = {
      ios:"Ouvrir dans l’App Store", android:"Voir les étapes Android", e_which:"Choisissez iPhone ou Android pour recevoir le bon lien.",
      e_name:"Indiquez votre nom.", e_phone:"Vérifiez le numéro, avec l’indicatif du pays, par exemple +33 ou +32.",
      e_net:"L’envoi n’a pas abouti. Réessayez.", lang:"French"},
- ar:{title:"استلم رابط التطبيق على الواتساب", line:"اكتب رقمك ونرسل لك الرابط عليه. نستخدم رقمك لإرسال الرابط والرد على أسئلتك.",
-     name:"اسمك", company:"اسم الشركة (اختياري)", phone:"رقم الواتساب", ph:"+971 50 123 4567", which:"وش نوع جوالك؟", send:"أرسل لي الرابط",
-     sending:"جاري الإرسال…", done:"الرابط في طريقه لك على الواتساب.", now:"تبيه الحين؟ افتحه من هنا، وبعدها اضغط «جرّب النسخة التجريبية».",
-     ios:"افتح في App Store", android:"خطوات الأندرويد", e_which:"اختر آيفون أو أندرويد عشان نرسل الرابط الصحيح.",
+ ar:{title:"استلم رابط التطبيق على واتساب", line:"اكتب رقمك ونرسل لك الرابط عليه. نستخدم رقمك لإرسال الرابط والرد على أسئلتك.",
+     name:"اسمك", company:"اسم الشركة (اختياري)", phone:"رقم واتساب", ph:"+971 50 123 4567", which:"ما نوع جوالك؟", send:"أرسلوا لي الرابط",
+     sending:"جاري الإرسال…", done:"الرابط في طريقه إليك على واتساب.", now:"تريده الآن؟ افتحه من هنا، ثم اضغط «جرّب النسخة التجريبية».",
+     ios:"افتح في App Store", android:"خطوات الأندرويد", e_which:"اختر آيفون أو أندرويد حتى نرسل لك الرابط الصحيح.",
      e_name:"اكتب اسمك.", e_phone:"تأكد من الرقم مع رمز الدولة، مثل ‎+971‎ أو ‎+966‎.",
-     e_net:"ما وصل الطلب. حاول مرة ثانية.", lang:"Arabic"}
+     e_net:"لم يصلنا طلبك. حاول مرة أخرى.", lang:"Arabic"}
 };
 var L = ((document.documentElement.lang || "en").slice(0, 2).toLowerCase());
 if (!T[L]) L = "en";
