@@ -112,6 +112,10 @@ function mount(host){
     });
     f.appendChild(pick);
   }
+  /* the business name typed on the demo phone is not asked twice */
+  var coBox = f.querySelector("#fbd-co-" + n), y = document.getElementById("yours-co");
+  if (y) { var typed = false; coBox.addEventListener("input", function(){ typed = true; });
+    var same = function(){ if (!typed) coBox.value = y.value; }; y.addEventListener("input", same); same(); }
   var started = false; f.addEventListener("input", function(){ if (!started) { started = true; visit("form_start", ""); } });
   var err = el("p", {"class": "fbd-err", role: "alert", hidden: "hidden"});
   var btn = el("button", {"class": "btn", type: "submit"}, S.send);
@@ -142,6 +146,13 @@ function mount(host){
     if (TR.utm_source || TR.utm_campaign || click)
       lines.push("UTM (source|medium|campaign|content|term): " + ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
         .map(function(k){ return (TR[k] || "").replace(/[|\n<]/g, " "); }).join("|"));
+    var mine = window.fbYours && fbYours.get();
+    if (mine && mine.touched) {                        /* what they told the phone on the page (yours.js) */
+      if (mine.trade) lines.push("Business: " + mine.trade + ".");
+      if (mine.slip) lines.push("What slips through: " + mine.slip + ".");
+      if (mine.goal) lines.push("Wants most: " + mine.goal + ".");
+      lines.push("Their own demo: " + mine.link);
+    }
     var fd = new FormData();
     fd.append("name", "Fullback demo - " + who + (co ? " (" + co + ")" : ""));
     fd.append("contact_name", who);
