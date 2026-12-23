@@ -111,3 +111,16 @@ html:not([dir=rtl]) :is([data-fb-film],[data-fb-film-x]) .pcov{place-items:end c
 @media(max-width:560px){.part .grid{margin-top:36px}.part .grid div{padding:15px 0}}
 
 .pfilm.load .pbar{animation:pwait 1s ease-in-out infinite alternate}@keyframes pwait{from{opacity:1}to{opacity:.35}}@media(prefers-reduced-motion:reduce){.pfilm.load .pbar{animation:none}}
+
+/* 23 Dec, after the first pictures */
+.nw{white-space:nowrap}.shot img{background:#e9eff7}
+.ptry{max-width:62ch;margin:14px auto 0;font-size:17px;line-height:1.5;font-weight:500;color:var(--ink);text-align:center;text-wrap:pretty}
+.mored,.mored:last-child{border:0;padding:0}.mored summary{display:none}.pexp.solo{grid-template-columns:minmax(0,1fr)}
+.hpix{display:grid;gap:14px;align-content:center;padding:28px}.hpix img{width:100%;height:auto;border-radius:16px;background:#e9eff7}
+@media(min-width:861px){.pexp.solo .pdo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hpix{display:none}.part .in{padding-block:0}.pains{gap:36px;margin-top:28px}.part .shot{padding:10px;border-radius:20px}.part .shot.tall{max-height:250px;overflow:hidden;align-items:flex-start}
+.pexp .pfilm{width:min(236px,100%)}.mored,.mored:last-child{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mored summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.mored summary::-webkit-details-marker{display:none}
+.mored .grid{margin:4px 0 20px}}
+@media(max-width:860px){.ptry{text-align:start;margin-inline:0}.hero .hfilm .pfilm{width:min(284px,100%)}.part{padding-block:44px}.pains{gap:30px}}
+.ptry{text-align:start;margin-inline:0;max-width:62ch}

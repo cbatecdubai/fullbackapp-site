@@ -120,7 +120,7 @@ function mount(host,only,at){
    if(A.n==="customers"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.grow),el("span",{},X.soon),el("button",{type:"button","class":"yb",on:function(){go("grow",1)}},X.see)]));
    if(A.n==="expert"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.exp),el("span",{},X.on),el("button",{type:"button","class":"yb",on:function(){go("expert",1)}},X.give)]));
    body.push(el("p",{"class":"ys b"},UI.planned));
-   (cleared?[first]:[]).concat(P.slice(1)).forEach(function(p,i){body.push(who(p,"","",el("time",{},["10:00","11:30","14:00","16:30"][i])))});
+   (cleared?[first]:[]).concat(P.slice(1)).forEach(function(p,i){body.push(who(p,"","",el("strong",{},MONEY(p[2]))))});
   }else if(view==="ask"){
    body.push(el("p",{"class":"yq"},fill(UI.asked,first[0])));
    body.push(el("div",{"class":"ya"},[el("p",{},d.m.replace("{co}",function(){return A.co||"["+UI.coPh.toLowerCase()+"]"})),el("small",{},UI.can)]));
@@ -136,9 +136,9 @@ function mount(host,only,at){
    body.push(el("p",{"class":"ynote"},X.money));
   }else if(view==="cal"){
    /* the next four working days on their own clock */
-   var t=new Date(),f=new Intl.DateTimeFormat(L==="ar"?"ar-u-nu-latn-ca-gregory":L,{weekday:"long",day:"numeric",month:"short"}),n=0,free=L==="ar"?[5,6]:[0,6];
+   var t=new Date(),f=new Intl.DateTimeFormat(L==="ar"?"ar-u-nu-latn-ca-gregory":L,{weekday:"long",day:"numeric",month:"short"}),n=0,free=[0,5,6];/* a day off somewhere among our visitors is never shown as a visit */
    body.push(el("div",{"class":"yday"},[el("span",{},UI.cal),el("b",{},UI.week)]));
-   while(n<4){t.setDate(t.getDate()+1);if(free.indexOf(t.getDay())>-1)continue;var p=P[n];
+   while(n<4){t.setDate(t.getDate()+1);if(free.indexOf(t.getDay())>-1||/^(11-(24|25|26|31)|0-1)$/.test(t.getMonth()+"-"+t.getDate()))continue;var p=P[n];
     body.push(el("p",{"class":"ys "+["b","y","g","b"][n]},f.format(t)));
     body.push(el("div",{"class":"yc yrow ycal"},[el("time",{},["10:00","09:00","15:30","11:00"][n]),el("div",{},[el("b",{},p[3]),el("span",{},p[0])])]));n++}
   }else if(view==="deals"){

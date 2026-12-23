@@ -26,4 +26,6 @@ mount(d.querySelector("[data-fb-film]"),{seq:SEQ.main,note:T.note,choices:["app"
  end:function(c,pick){return c?next(c.k):[el("p",{},T.ask),pick()]}});
 mount(d.querySelector("[data-fb-film-x]"),{seq:SEQ.xpert,play:T.px,choices:[],end:function(){return next("xpert")}});
 [].forEach.call(d.querySelectorAll("[data-need-expert]"),function(a){a.addEventListener("click",need)});
+/* on a phone the long list folds, so the prices are nearer */
+var m=d.querySelector(".mored");if(m&&matchMedia("(max-width:860px)").matches)m.open=false;
 })();
