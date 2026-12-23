@@ -81,8 +81,8 @@ function mount(host,only){
  function draw(){
   var d=T[A.t||"other"],P=d[2],first=P[0],body=[];
   if(view==="today"){
-   if(A.n==="expert"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.exp),el("span",{},X.on),el("button",{type:"button","class":"yb",on:function(){go("expert",1)}},X.give)]));
    if(A.n==="customers"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.grow),el("span",{},X.soon),el("button",{type:"button","class":"yb",on:function(){go("grow",1)}},X.see)]));
+   if(A.n==="expert"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.exp),el("span",{},X.on),el("button",{type:"button","class":"yb",on:function(){go("expert",1)}},X.give)]));
    body.push(el("p",{"class":"ys r"},UI.waiting));
    body.push(cleared?el("div",{"class":"yc g"},el("b",{},UI.clear)):el("div",{"class":"yc r"},[el("b",{},first[0]),el("span",{},first[1]),el("em",{},UI.late),el("button",{type:"button","class":"yb",on:function(){go("ask",1)}},UI.write)]));
    body.push(el("p",{"class":"ys b"},UI.planned));
