@@ -5,27 +5,27 @@
 (function(){
 var L=(document.documentElement.lang||"en").slice(0,2).toLowerCase();if(!/^(en|fr|ar)$/.test(L))L="en";
 var UI={
-en:{q:["What kind of business do you run?","Which one costs you the most?","What is your business called?"],find:"Dentist, roofing, bakery…",wipe:"Clear",all:"All {n} trades",own:"Use “{q}”",ownSub:"Your own words are fine. The phone adapts.",about:"Asks about: {o}",call:"{n} {w} to call",cal:"Calendar",week:"4 bookings in 7 days",three:"Three things it does for you. Tap one to see it.",
- sub:["Type it or tap it. The phone becomes yours.","The phone opens the screen that fixes it.","It goes on your app, with your initials as the logo."],step:"Step {a} of {b}",back:"Back",next:"Show me my app",skip:"Skip the name",
+en:{q:["What kind of business do you run?","Which one hurts your business most?","What is your business called?"],find:"Dentist, roofing, café",wipe:"Clear",all:"All {n} trades",own:"Use “{q}”",ownSub:"Your own words are fine. The app follows them.",about:"Asks about: {o}",call:"{n} {w} to call",cal:"Calendar",week:"4 bookings in 7 days",three:"Three things it does for you. Tap one to see it.",
+ sub:["Type it or tap it, and see the app for your kind of business.","We show you the screen that helps.","It goes on your app, with your initials as the logo."],step:"Step {a} of {b}",back:"Back",next:"Show me my app",skip:"Skip the name",
  coPh:"Your business name",yours:"Your business",other:"What do you do, in a few words?",otherPh:"For example: I sell boats",
- end:"This is {co} on Fullback.",endNo:"This is your app.",endTap:"Every button on the phone works. Try one.",start:"Start my 7 days free",free:"$0 today. You add a card, it is charged only after 7 days, and you can cancel before that.",leave:"Get my page on WhatsApp",again:"Change my answers",
+ end:"This is {co} on Fullback.",endNo:"This is your app.",endTap:"Every button on the phone works. Try one.",start:"Start my 7 days free",free:"Then $54 a month for up to 3 people. You add a card to start. It is charged on day 8, and you can cancel before that.",safe:"Your customers’ details stay yours. Ask us for a full copy any time.",leave:"Send me this on WhatsApp",again:"Change my answers",
  today:"Today",deals:"Deals",ask:"Ask",hello:"Your day",count:["Nobody left to call","1 customer to call","2 customers to call","{n} customers to call"],waiting:"Waiting on you",late:"2 days late",planned:"Planned for today",write:"Write it for me",
  asked:"Write a follow-up for {n}",can:"You read it, change it and send it yourself.",doit:"Call {f} today",done:"Done. {f} is on your list for today.",back2:"Back to Today",clear:"Nobody is waiting on you.",
- src:"Where your leads come from",last:"Newest leads",ref:"Referrals",note:"Sample customers. In your app these are your own.",tap:"Watch it change as you answer."},
-fr:{q:["Quelle est votre activité ?","Qu’est-ce qui vous coûte le plus ?","Comment s’appelle votre entreprise ?"],find:"Dentiste, toiture, café…",wipe:"Effacer",all:"Les {n} métiers",own:"Garder « {q} »",ownSub:"Vos mots suffisent. Le téléphone s’adapte.",about:"Demande : {o}",call:"{n} {w} à appeler",cal:"Agenda",week:"4 rendez-vous sur 7 jours",three:"Trois choses qu’elle fait pour vous. Touchez pour voir.",
- sub:["Tapez ou touchez. Le téléphone devient le vôtre.","Le téléphone ouvre l’écran qui le règle.","Le nom s’affiche sur votre application, avec vos initiales en logo."],step:"Étape {a} sur {b}",back:"Retour",next:"Voir mon application",skip:"Continuer sans nom",
+ src:"Where your leads come from",last:"Newest leads",ref:"Referrals",note:"Sample {w}. In your app you see your own.",tap:"Watch it change as you answer."},
+fr:{q:["Quelle est votre activité ?","Qu’est-ce qui vous pose le plus problème ?","Comment s’appelle votre entreprise ?"],find:"Dentiste, toiture, café",wipe:"Effacer",all:"Voir les {n} métiers",own:"Utiliser « {q} »",ownSub:"Vos mots suffisent. L’aperçu s’adapte.",about:"Demande : {o}",call:"{n} {w} à appeler",cal:"Agenda",week:"4 rendez-vous sur 7 jours",three:"Trois choses que l’appli fait pour vous. Touchez pour voir.",
+ sub:["Tapez votre métier ou choisissez-le, et voyez votre appli.","On vous montre l’écran qui vous aide.","Le nom s’affiche sur votre application, avec vos initiales en logo."],step:"Étape {a} sur {b}",back:"Retour",next:"Voir mon application",skip:"Continuer sans nom",
  coPh:"Le nom de votre entreprise",yours:"Votre entreprise",other:"Votre activité, en quelques mots",otherPh:"Par exemple : je vends des bateaux",
- end:"Voici {co} sur Fullback.",endNo:"Voici votre application.",endTap:"Tous les boutons du téléphone marchent. Essayez-en un.",start:"Commencer mes 7 jours gratuits",free:"0 $ aujourd’hui. Vous ajoutez une carte, débitée seulement après 7 jours, et vous pouvez annuler avant.",leave:"Recevoir ma page sur WhatsApp",again:"Modifier mes réponses",
- today:"Aujourd’hui",deals:"Affaires",ask:"Assistant",hello:"Votre journée",count:["Plus personne à appeler","1 client à appeler","2 clients à appeler","{n} clients à appeler"],waiting:"On vous attend",late:"2 jours de retard",planned:"Prévu aujourd’hui",write:"Rédige pour moi",
+ end:"Voici {co} sur Fullback.",endNo:"Voici votre application.",endTap:"Tous les boutons du téléphone marchent. Essayez-en un.",start:"Commencer mes 7 jours gratuits",free:"Ensuite 54 $ par mois, jusqu’à 3 personnes. Vous ajoutez une carte pour commencer. Le premier paiement a lieu le 8e jour, et vous pouvez annuler avant.",safe:"Les données de vos clients restent à vous. Demandez-nous une copie complète quand vous voulez.",leave:"Recevoir mon aperçu sur WhatsApp",again:"Modifier mes réponses",
+ today:"Aujourd’hui",deals:"Affaires",ask:"Assistant",hello:"Votre journée",count:["Plus personne à appeler","1 client à appeler","2 clients à appeler","{n} clients à appeler"],waiting:"En attente de votre réponse",late:"2 jours de retard",planned:"Prévu aujourd’hui",write:"Préparer le message",
  asked:"Rédige une relance pour {n}",can:"Vous relisez, vous corrigez, et c’est vous qui envoyez.",doit:"Appeler {f} aujourd’hui",done:"C’est noté. {f} est dans votre liste du jour.",back2:"Retour à la journée",clear:"Plus personne ne vous attend.",
- src:"D’où viennent vos prospects",last:"Derniers prospects",ref:"Recommandation",note:"Clients d’exemple. Dans votre application, ce sont les vôtres.",tap:"Regardez-la changer à chaque réponse."},
-ar:{q:["ما نوع شركتك؟","وش أكثر شيء يكلّفك؟","ما اسم شركتك؟"],find:"أسنان، تكييف، مخبز…",wipe:"مسح",all:"كل المجالات ({n})",own:"استخدم «{q}»",ownSub:"اكتبها بكلماتك، والجوال يتغير معك.",about:"يسأل عن: {o}",call:"{n} {w} تتصل بهم",cal:"التقويم",week:"4 مواعيد خلال 7 أيام",three:"ثلاثة أشياء يسويها لك. اضغط على أي واحد وشوفه.",
- sub:["اكتب مجالك أو اختره، والجوال يصير لك.","الجوال يفتح لك الشاشة اللي تحلها.","يظهر الاسم في تطبيقك، وأول حرف منه هو الشعار."],step:"الخطوة {a} من {b}",back:"رجوع",next:"اعرض تطبيقي",skip:"المتابعة بدون اسم",
+ src:"D’où viennent vos prospects",last:"Derniers prospects",ref:"Recommandation",note:"Exemples de {w}. Dans votre application, vous voyez les vôtres.",tap:"Regardez-la changer à chaque réponse."},
+ar:{q:["وش نشاطك؟","وش أكثر شيء يكلّفك؟","ما اسم شركتك؟"],find:"أسنان، تكييف، مخبز",wipe:"مسح",all:"كل المجالات ({n})",own:"استخدم «{q}»",ownSub:"اكتبها بكلماتك، والتطبيق يتغير معها.",about:"يسأل عن: {o}",call:"كلّم {n} {w} اليوم",cal:"التقويم",week:"4 مواعيد خلال 7 أيام",three:"ثلاثة أشياء يسويها لك. اضغط على أي واحد وشوفه.",
+ sub:["اكتب نشاطك أو اختره، وشوف التطبيق لنشاطك.","ونوريك كيف يساعدك التطبيق.","يظهر الاسم في تطبيقك، وأول حرف منه هو الشعار."],step:"الخطوة {a} من {b}",back:"رجوع",next:"اعرض تطبيقي",skip:"المتابعة بدون اسم",
  coPh:"اسم شركتك",yours:"شركتك",other:"مجال شركتك باختصار",otherPh:"مثلاً: أبيع قوارب",
- end:"هذا تطبيق {co}.",endNo:"هذا تطبيق شركتك.",endTap:"كل الأزرار في الجوال تعمل. جرّبها.",start:"ابدأ 7 أيام مجاناً",free:"تدفع اليوم 0 دولار. تضيف بطاقتك، ولا يُخصم منها شيء إلا بعد 7 أيام، وتقدر تلغي قبلها.",leave:"أرسلوا لي صفحتي على واتساب",again:"تعديل إجاباتي",
- today:"اليوم",deals:"الصفقات",ask:"المساعد",hello:"يومك",count:["لا يوجد أحد تتصل به","عميل واحد تتصل به","عميلان تتصل بهما","{n} عملاء تتصل بهم"],waiting:"ينتظرون ردك",late:"متأخر يومين",planned:"متابعات اليوم",write:"اكتبها لي",
+ end:"هذا تطبيق {co}.",endNo:"هذا تطبيق شركتك.",endTap:"كل الأزرار في الجوال تعمل. جرّبها.",start:"ابدأ 7 أيام مجاناً",free:"بعدها 54 دولار شهرياً لثلاثة أشخاص. تضيف بطاقتك عشان تبدأ، والخصم في اليوم الثامن، وتقدر تلغي قبله.",safe:"بيانات عملائك تبقى لك، وتقدر تطلب نسخة كاملة منها في أي وقت.",leave:"أرسلوا لي هذا على واتساب",again:"تعديل إجاباتي",
+ today:"اليوم",deals:"الصفقات",ask:"المساعد",hello:"يومك",count:["لا يوجد أحد تتصل به","عميل واحد تتصل به","عميلان تتصل بهما","{n} عملاء تتصل بهم"],waiting:"ينتظرون ردك",late:"متأخر يومين",planned:"متابعات اليوم",write:"جهّز لي الرسالة",
  asked:"اكتب رسالة متابعة لـ {n}",can:"تراجعها وتعدّل عليها وترسلها بنفسك.",doit:"اتصل بـ {f} اليوم",done:"تم. {f} في قائمتك اليوم.",back2:"الرجوع إلى اليوم",clear:"لا يوجد أحد ينتظر ردك.",
- src:"من وين يجيك العملاء",last:"أحدث العملاء",ref:"توصية",note:"عملاء للتجربة. في تطبيقك تشوف عملاءك أنت.",tap:"شوف كيف يتغير مع كل إجابة."}}[L];
+ src:"من وين يجيك العملاء",last:"أحدث العملاء",ref:"توصية",note:"{w} للتجربة فقط. في تطبيقك تشوف بياناتك أنت.",tap:"شوف كيف يتغير مع كل إجابة."}}[L];
 var IC={find:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5",x:"M6 6l12 12M18 6L6 18",more:"M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3",src:"M5 20V10M12 20V4M19 20v-7",
 plumb:"M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a2.1 2.1 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.4-.4-2.4z",hvac:"M12 3v18M4.2 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500",elec:"M13 3L5 13.500h6L10 21l9-11h-6.500z",pest:"M12 8a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4zM9.500 8.500a2.500 2.500 0 0 1 5 0M12 8v12M8 12H4M8 16l-3.500 2M16 12h4M16 16l3.500 2M9 5L7.500 3M15 5l1.500-2",roof:"M3 12l9-8 9 8M6 10v10h12V10M9 20v-6h6v6",garden:"M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 15c0-4 3-6 8-6 0 4-3 6-8 6z",solar:"M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",build:"M4 17h16v3H4zM6 17a6 6 0 0 1 12 0M10 11V7h4v4",
 vet:"M12 20c-3 0-5-1.500-5-3.500S9.500 12 12 12s5 2.500 5 4.500S15 20 12 20zM5.500 11.500h.01M9 7h.01M15 7h.01M18.500 11.500h.01",barber:"M8 4h8v16H8zM8 9l8-4M8 14l8-4M8 19l8-4M6 4h12M6 20h12",gym:"M3 10v4M6 7v10M6 12h12M18 7v10M21 10v4",garage:"M4 16v-4l2-5.500h12l2 5.500v4M4 12h16M3.500 16h17v3h-3v-3M6.500 16v3h-3v-3M7.500 14h.01M16.500 14h.01",cars:"M8 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 13l8 8M16 18l2-2M8 10h.01",cater:"M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4",event:"M4 8h4l2-3h4l2 3h4v11H4zM12 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z",
@@ -68,7 +68,8 @@ function initials(s,d){var w=s.match(/[A-Za-zÀ-ÿ\u0600-\u06ff0-9]+/g)||[d];
  return w.filter(function(x,i){return!i||!/^(and|et|the)$/i.test(x)}).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase()}
 function link(){var q=["co","t","o","s","g","n"].filter(function(k){return A[k]}).map(function(k){return k+"="+encodeURIComponent(A[k])}).join("&");
  return location.origin+location.pathname.replace(/index\.html$/,"")+"#yours"+(q?"?"+q:"")}
-window.fbYours={get:function(){var d=D&&D[A.t];return{co:A.co,touched:touched,trade:d?ENG[d.f]+(A.o?" ("+A.o+")":A.t!=="other"&&D[A.t].en?" ("+D[A.t].en+")":""):"",slip:A.s?ENG[A.s]:"",goal:A.g?ENG[A.g]:"",raw:{t:A.t,o:A.o,s:A.s,g:A.g},needs:A.n,link:link()}}};
+window.fbYours={get:function(){var d=D&&D[A.t];return{co:A.co,touched:touched,trade:d?ENG[d.f]+(A.o?" ("+A.o+")":A.t!=="other"&&D[A.t].en?" ("+D[A.t].en+")":""):"",slip:A.s?ENG[A.s]:"",goal:A.g?ENG[A.g]:"",raw:{t:A.t,o:A.o,s:A.s,g:A.g},needs:A.n,link:link()}},
+ need:function(n){A.n=A.n&&A.n!==n?"both":n}};
 /* the visitor's own money, from the clock of their device: sample prices only, never our plans */
 var MONEY=(function(){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
  var m={"Asia/Dubai":["AED",3.67],"Asia/Muscat":["OMR",.385],"Asia/Riyadh":["SAR",3.75],"Asia/Qatar":["QAR",3.64],"Asia/Kuwait":["KWD",.307],"Asia/Bahrain":["BHD",.376],"Asia/Amman":["JOD",.71],"Africa/Cairo":["EGP",48],"Africa/Casablanca":["MAD",10],"Africa/Algiers":["DZD",130],
@@ -104,12 +105,13 @@ function people(){var P=trade().p;if(A.t!=="other"||!A.o)return P;var o=topic(A.
  return P.map(function(p,i){return i?p:[p[0],UI.about.replace("{o}",function(){return o}),p[2],p[3]]})}
 function mount(host,only,at){
  var head=el("div",{"class":"yh"}),bodyBox=el("div",{"class":"yy"}),tabs=el("div",{"class":"yt"}),
-  phone=el("div",{"class":"yp",role:"group","aria-label":UI.endTap},[head,bodyBox,tabs]),why=el("p",{"class":"yw","aria-live":"polite"}),step=at||0,cards=[],end;
+  phone=el("div",{"class":"yp",role:"group","aria-label":UI.endTap},[head,bodyBox,tabs]),why=el("p",{"class":"yw","aria-live":"polite"}),note=el("p",{"class":"yn"}),step=at||0,cards=[],end;
  function co(){return A.co||UI.yours}
  function go(v,by){view=v;draw(by);if(by)visit("yours_tap",v)}
  function who(p,sub,cls,extra){return el("div",{"class":"yc yrow "+(cls||"")},[el("i",{"class":"yav"},initials(p[0],"")),el("div",{},[el("b",{},p[0]),el("span",{},sub||p[1])]),extra])}
  function top(){head.replaceChildren(el("span",{"class":"yi"},A.co?initials(A.co,"F"):A.t?ico(A.t):"F"),el("div",{},[el("b",{dir:"auto"},co()),A.t?el("small",{dir:"auto"},A.t==="other"?topic(A.o)||"":trade().n):null]))}
  function draw(){
+  note.textContent=UI.note.replace("{w}",trade().w);
   var d=trade(),P=people(),first=P[0],body=[];host.style.setProperty("--tc",d.c);
   if(view==="today"){
    body.push(el("div",{"class":"yday"},[el("span",{},UI.hello),el("b",{},UI.call.replace("{n}",cleared?3:4).replace("{w}",d.w))]));
@@ -153,7 +155,7 @@ function mount(host,only,at){
   var s=d.k.filter(function(x){return x[0]===view})[0];why.textContent=view==="expert"?X.wExp:view==="grow"?X.wGrow:s&&A.t?s[2]+".":UI.tap;
  }
  function use(k){if(!touched){touched=true;visit("yours_start",k)}if(k!=="co"&&k!=="o")visit("yours_pick",k+":"+A[k])}
- if(only){host.textContent="";host.classList.add("only");host.appendChild(el("div",{"class":"ystage"},[phone,why,el("p",{"class":"yn"},UI.note)]));return draw()}
+ if(only){host.textContent="";host.classList.add("only");host.appendChild(el("div",{"class":"ystage"},[phone,why,note]));return draw()}
 
  var name=el("input",{id:"yours-co",type:"text",maxlength:"60",autocomplete:"organization",placeholder:UI.coPh,dir:"auto","aria-label":UI.q[2],enterkeyhint:"done"}),timer=0,
   bar=el("div",{"class":"ybar"}),num=el("span",{"class":"ynum",role:"status"}),prev=el("button",{type:"button","class":"yback",on:function(){show(step-1,1)}},[ico("back"),UI.back]);
@@ -203,7 +205,7 @@ function mount(host,only,at){
  nf.addEventListener("submit",function(e){e.preventDefault();name.blur();show(cards.length,1)});
  card(UI.q[2],UI.sub[2],[nf]);
  var et=el("h3",{tabindex:"-1"}),ew=el("p",{"class":"ysub"}),feat=el("div",{"class":"yfeat",role:"group"});
- end=el("div",{"class":"yq1 yend"},[el("span",{"class":"yi ybig"}),et,ew,feat,el("a",{"class":"btn",href:"#pricing","data-cta":"yours_plans"},UI.start),el("p",{"class":"yfree"},UI.free),el("a",{"class":"yz",href:"#demo","data-cta":"yours_link"},UI.leave),el("button",{type:"button","class":"yz yagain",on:function(){show(0,1)}},UI.again)]);
+ end=el("div",{"class":"yq1 yend"},[el("span",{"class":"yi ybig"}),et,ew,feat,el("a",{"class":"btn",href:"#pricing","data-cta":"yours_plans"},UI.start),el("p",{"class":"yfree"},UI.free),el("p",{"class":"yfree ysafe"},UI.safe),el("a",{"class":"yz",href:"#demo","data-cta":"yours_link"},UI.leave),el("button",{type:"button","class":"yz yagain",on:function(){show(0,1)}},UI.again)]);
  function features(){feat.replaceChildren.apply(feat,trade().k.map(function(x){return el("button",{type:"button","aria-pressed":String(view===x[0]),on:function(){cleared=false;go(x[0],1);
    Array.prototype.forEach.call(feat.children,function(b,i){b.setAttribute("aria-pressed",String(trade().k[i][0]===x[0]))});
    var r=phone.getBoundingClientRect();if(r.top<-r.height*.3||r.bottom>innerHeight+r.height*.3)phone.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"})}},[ico(x[0]),el("span",{},[el("small",{},x[1]),el("b",{},x[2])])])}))}
@@ -218,7 +220,7 @@ function mount(host,only,at){
    var r=host.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)host.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"})}
  }
  host.textContent="";
- var topline=el("div",{"class":"ytop"},[prev,bar,num]),q=el("div",{"class":"ycard"},[topline].concat(cards,end)),stage=el("div",{"class":"ystage"},[phone,why,el("p",{"class":"yn"},UI.note)]);
+ var topline=el("div",{"class":"ytop"},[prev,bar,num]),q=el("div",{"class":"ycard"},[topline].concat(cards,end)),stage=el("div",{"class":"ystage"},[phone,why,note]);
  host.appendChild(q);host.appendChild(stage);
  draw();show(step);
 }

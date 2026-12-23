@@ -19,7 +19,7 @@ p{margin:0 0 1em}a{color:inherit}img,video{max-width:100%;display:block}
 /* nav */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;gap:28px;height:64px;padding-inline:max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:9px;font:600 19px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.logo{min-height:44px;display:flex;align-items:center;gap:9px;font:600 19px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none}
 .logo svg{width:24px;height:24px}
 .top nav{display:flex;gap:24px;font-size:14.5px;color:var(--mute)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
 .top .btn{margin-inline-start:auto;min-height:38px;padding:0 16px;font-size:14px}
@@ -125,10 +125,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}fo
 .lhero+.band{padding-top:clamp(40px,5vw,72px)}
 @media(max-width:860px){.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc b{display:none}.toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}}
 
-.tag.soft{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.tag.soft{background:transparent;color:light-dark(#80600f,#d4a943);border:1px solid var(--gold)}
 .plan.own{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--gold) 7%,var(--card)));border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
 
-.per{display:inline-flex;gap:4px;padding:4px;margin-top:28px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.per button{font:600 15px Inter,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}.per button[aria-pressed=true]{background:var(--navy);color:#fff}.per small{font:600 12px Inter,sans-serif;color:var(--gold);margin-inline-start:4px}.per+.plans{margin-top:20px}
+.per{display:inline-flex;gap:4px;padding:4px;margin-top:28px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.per button{font:600 15px Inter,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}.per button[aria-pressed=true]{background:var(--navy);color:#fff}.per small{font:600 12px Inter,sans-serif;color:light-dark(#80600f,#d4a943);margin-inline-start:4px}.per+.plans{margin-top:20px}
 
 /* film with one tap sound */
 .film{position:relative;isolation:isolate}
@@ -165,11 +165,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}fo
 .top .lng{margin-inline-start:auto;display:flex;gap:4px;font-size:14px}.top .lng a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--mute)}.top .lng a[aria-current]{color:var(--ink);font-weight:600}.top .lng+.btn{margin-inline-start:0;min-height:44px}
 @media(max-width:480px){.top .in{gap:8px}.top .lng a{padding:0 6px}.top .btn{padding:0 13px;white-space:nowrap}}
 @media(max-width:350px){.logo{font-size:17px;gap:6px}.top .in{gap:4px;padding-inline:12px}.top .lng{gap:0}.top .btn{padding:0 11px;font-size:13px}}
-summary{min-height:32px}
+summary{min-height:44px;align-items:center}
 [lang=ar] body,[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .lead,[lang=ar] .btn,[lang=ar] .tag{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;letter-spacing:0}[lang=ar] h1,[lang=ar] h2{line-height:1.25}[lang=ar] .price{font-family:"Inter Tight",sans-serif}[lang=ar] .price small{font-family:"IBM Plex Sans Arabic",sans-serif}
 .fctl{bottom:-60px;left:0;right:0}.film:has(.fctl:not([hidden])){margin-bottom:60px}
 .meta span:before{margin-right:0;margin-inline-end:8px}
-.plan .tri{font:600 14px Inter,sans-serif;color:var(--gold);margin:8px 0 0}.plan .tri[hidden]{display:none}[dir=rtl] .tri{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+.plan .tri{font:600 14px Inter,sans-serif;color:light-dark(#80600f,#d4a943);margin:8px 0 0}.plan.pro .tri,.per button[aria-pressed=true] small{color:#d4a943}.plan .tri[hidden]{display:none}[dir=rtl] .tri{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
 .film:not(.on) .hear{align-items:flex-end;padding-bottom:22px}
 /* see it with your own business (yours.js): one question at a time, the phone turns into their own app */
 #yours{scroll-margin-top:64px}

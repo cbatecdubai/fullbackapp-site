@@ -81,24 +81,9 @@ function draw(film,html){
 /* second way out for someone not ready to buy: smaller, after the plans, our one booking link; no name in the address, the booking page asks for it */
 function meet(){return el("div",{"class":"pmeet"},[el("p",{},[el("b",{},W.meet)," "+W.meetl]),el("a",{"class":"tx","data-cta":"page_meeting",target:"_blank",rel:"noopener",
  href:"https://calendly.com/cbatec/meeting?utm_source=fullback_page&utm_content="+(D.needs||"none")},W.meetb)])}
-/* one film box: segments on top, tap to play or pause, and buttons between the parts */
-function player(seq,film,app){var at=0,wide=film.wide||[],v=el("video",{playsinline:"","webkit-playsinline":"",preload:"metadata"}),bar=el("div",{"class":"pbar","aria-hidden":"true"}),PL=film.sound?W.play:W.resume,lab=el("span",{},PL),
-  cov=el("button",{type:"button","class":"pcov"},lab),end=el("div",{"class":"pend",hidden:""}),b=el("div",{"class":"pfilm",dir:"ltr"},[v,bar,cov,end]),chips=el("div",{"class":"pparts",role:"group"}),
-  skip=el("button",{type:"button","class":"btn alt",on:function(){set(at+1,true)}}),row=el("div",{"class":"pgo"},[skip,D.paid?"":el("a",{"class":"btn",href:"#start"},W.plans)]);
- seq.forEach(function(p,i){bar.appendChild(el("i",{},el("b",{})));chips.appendChild(el("button",{type:"button","aria-pressed":"false",on:function(){set(i,true)}},W.parts[p]))});
- function set(i,play){at=i;var w=wide.indexOf(seq[i])>=0&&matchMedia("(min-width:900px)").matches,u=BASE+"film/"+seq[i]+"-"+L+(w?"-wide":"");
-  b.classList.toggle("wide",w);v.poster=u+".jpg";v.src=u+".mp4";v.setAttribute("aria-label",W.parts[seq[i]]);end.hidden=true;cov.hidden=false;
-  [].forEach.call(bar.children,function(s,j){s.firstChild.style.width=j<i?"100%":"0"});[].forEach.call(chips.children,function(c,j){c.setAttribute("aria-pressed",j===i);if(j===i)chips.scrollLeft+=c.getBoundingClientRect().left+c.offsetWidth/2-chips.getBoundingClientRect().left-chips.clientWidth/2});
-  skip.hidden=i===seq.length-1;if(!skip.hidden)skip.textContent=W.next.replace("{p}",W.parts[seq[i+1]]);state();if(play)v.play().catch(state)}
- function state(){var run=!v.paused&&!v.ended;cov.classList.toggle("run",run);lab.textContent=v.currentTime>0?W.resume:PL;cov.setAttribute("aria-label",run?W.pause:lab.textContent)}
- cov.addEventListener("click",function(){v.paused?v.play().catch(state):v.pause()});
- ["play","pause"].forEach(function(e){v.addEventListener(e,state)});
- v.addEventListener("timeupdate",function(){if(v.duration)bar.children[at].firstChild.style.width=v.currentTime/v.duration*100+"%"});
- v.addEventListener("ended",function(){if(at<seq.length-1)return set(at+1,true);var c;end.textContent="";end.setAttribute("dir",document.documentElement.dir);cov.hidden=true;
-  end.appendChild(el("p",{},W.done));
-  if(!D.paid)end.appendChild(c=el("a",{"class":"btn",href:"#start"},W.cta));
-  if(app)end.appendChild(el("a",{"class":"btn alt",href:app,rel:"noopener"},W.getapp));
-  end.appendChild(el("button",{type:"button","class":"tx",style:"color:#fff",on:function(){set(0,true)}},W.again));end.hidden=false;if(c)c.focus({preventScroll:true})});
- set(0,false);return[b,film.ai||film.draft?el("p",{"class":"pai"},film.draft?W.draft:W.ai):"",row,chips]}
+/* the film itself is film.js, shared with the home page */
+function player(seq,film,app){
+ return fbFilm({w:W,seq:seq,wide:film.wide,sound:film.sound,lang:L,base:BASE,note:film.draft?W.draft:film.ai?W.ai:"",beside:D.paid?[]:[el("a",{"class":"btn",href:"#start"},W.plans)],
+  end:function(){return[el("p",{},W.done),D.paid?"":el("a",{"class":"btn",href:"#start"},W.cta),app?el("a",{"class":"btn alt",href:app,rel:"noopener"},W.getapp):""]}}).nodes}
 start();
 })();
