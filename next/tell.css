@@ -126,3 +126,8 @@ html:not([dir=rtl]) :is([data-fb-film],[data-fb-film-x]) .pcov{place-items:end c
 .mored .grid{margin:4px 0 20px}}
 @media(max-width:860px){.ptry{text-align:start;margin-inline:0}.hero .hfilm .pfilm{width:min(284px,100%)}.part{padding-block:44px}.pains{gap:30px}}
 .ptry{text-align:start;margin-inline:0;max-width:62ch}
+
+/* phones: the board shows one stage and the edge of the next, the chart is drawn with readable words */
+.pbars{display:none}
+@media(max-width:560px){.sdeal img{width:100%;aspect-ratio:640/429;object-fit:cover;object-position:left top}[dir=rtl] .sdeal img{object-position:right top}
+.sbars>img{display:none}.pbars{display:grid;gap:14px;width:100%;background:#fff;border-radius:12px;padding:18px 16px;color:#0b1727}.pbars p{margin:0;font-size:15px;font-weight:600}.pbars span{display:block;font-size:15px;line-height:1.3;margin-bottom:5px}.pbars i{display:block;height:12px;border-radius:6px;background:#4ea3f2}}
