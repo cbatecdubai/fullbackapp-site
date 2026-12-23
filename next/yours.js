@@ -77,15 +77,20 @@ var MONEY=(function(){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().tim
  var m={"Asia/Dubai":["AED",3.67],"Asia/Muscat":["OMR",.385],"Asia/Riyadh":["SAR",3.75],"Asia/Qatar":["QAR",3.64],"Asia/Kuwait":["KWD",.307],"Asia/Bahrain":["BHD",.376],"Asia/Amman":["JOD",.71],"Africa/Cairo":["EGP",48],"Africa/Casablanca":["MAD",10],"Africa/Algiers":["DZD",130],
   "Europe/London":["GBP",.8],"Europe/Zurich":["CHF",.9],"Europe/Stockholm":["SEK",10],"Europe/Oslo":["NOK",10],"Europe/Copenhagen":["DKK",7],"Europe/Warsaw":["PLN",4],"Europe/Prague":["CZK",22],"Europe/Budapest":["HUF",350],"Europe/Bucharest":["RON",4.5],"Europe/Istanbul":["USD",1],"Europe/Moscow":["USD",1],"Europe/Kiev":["USD",1],"Europe/Kyiv":["USD",1],
   "America/Toronto":["CAD",1.4],"America/Montreal":["CAD",1.4],"America/Vancouver":["CAD",1.4],"America/Edmonton":["CAD",1.4],"America/Winnipeg":["CAD",1.4],"America/Halifax":["CAD",1.4],"Asia/Kolkata":["INR",80],"Asia/Singapore":["SGD",1.3]}[z];
- if(!m)m=/^Australia\//.test(z)?["AUD",1.5]:/^Europe\//.test(z)?["EUR",.9]:["USD",1];
+ if(!m)m=L==="ar"&&!/^(Europe|America|Australia)\//.test(z)?["AED",3.67]:L==="fr"&&!/^(America|Australia)\//.test(z)?["EUR",.9]:/^Australia\//.test(z)?["AUD",1.5]:/^Europe\//.test(z)?["EUR",.9]:["USD",1];
  var f;try{f=new Intl.NumberFormat(L==="ar"?"ar-u-nu-latn":L==="fr"?"fr-FR":m[0]==="GBP"?"en-GB":"en-US",{style:"currency",currency:m[0],currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:0})}catch(e){}
- return function(n){n*=m[1];if(m[1]!==1){var p=Math.pow(10,Math.max(0,Math.floor(Math.log(n)/Math.LN10)-1));n=Math.round(n/p)*p}return f?f.format(n):"$"+Math.round(n)}})();
+ /* a total is the sum of the amounts shown, so it always adds up */
+ return function(){var t=0;Array.prototype.forEach.call(arguments,function(n){n*=m[1];if(m[1]!==1){var p=Math.pow(10,Math.max(0,Math.floor(Math.log(n)/Math.LN10)-1));n=Math.round(n/p)*p}t+=n});return f?f.format(t):"$"+Math.round(t)}})();
+Array.prototype.forEach.call(document.querySelectorAll("[data-usd]"),function(e){e.textContent=MONEY.apply(null,e.getAttribute("data-usd").split(","))});
 /* find a trade from whatever they type: any of the three languages, half a word, or a slip of the finger */
 function plain(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[’'`.\-_/&,]+/g," ").replace(/(^|\s)ال(?=\S{3})/g,"$1").replace(/\s+/g," ").trim()}
 function off(a,b){/* letters to change, two swapped letters count as one */
  var p=[],q=[],r,i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){r=[i];for(j=1;j<=b.length;j++){r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])r[j]=Math.min(r[j],q[j-2]+1)}q=p;p=r}return p[b.length]}
 var EMPTY=/^(i|we|my|a|an|the|and|of|in|for|run|have|own|do|am|are|sell|company|business|service|services|je|nous|un|une|des|de|du|la|le|les|et|mon|ma|suis|fais|entreprise|societe|عندي|انا|نحن|شركه|محل|مكتب|موسسه|في|من)$/;
 var INDEX=null;
+/* where the French words start in each list: a word is shown only to people who read that language, everyone else sees the trade itself */
+var FROM={"plumb":"plombier","hvac":"climatisation","elec":"électricien","clean":"nettoyage","pest":"antinuisibles","roof":"toiture","garden":"paysagiste","solar":"panneaux solaires","build":"bâtiment","estate":"agent immobilier","dent":"dentiste","clinic":"clinique","vet":"vétérinaire","beauty":"coiffeur","barber":"barbier","gym":"salle de sport","garage":"garagiste","cars":"vente de voitures","food":"boulangerie","cater":"traiteur","event":"événementiel","account":"comptable","law":"avocat","insure":"assurance","agency":"agence marketing","it":"informatique","consult":"conseil","staff":"recrutement","shop":"boutique en ligne","whole":"grossiste","school":"école","travel":"agence de voyage","move":"déménagement"};
+function mine(k,w){var S=D[k].s,i=S.indexOf(w);return i<0||(/[\u0600-\u06ff]/.test(w)?"ar":i>=S.indexOf(FROM[k])?"fr":"en")===L}
 function index(){INDEX=[];Object.keys(D).forEach(function(k,i){if(k==="other")return;[D[k].n].concat(D[k].s).forEach(function(w,n){var p=plain(w);INDEX.push({k:k,w:w,p:p,v:p.split(" "),n:n,i:i})})})}
 function near(a,w){/* one typed word against one known word: 0 is best, 9 is no */
  if(w===a)return 0;if(w.indexOf(a)===0)return 1;if(a.length>3&&a.indexOf(w)===0&&w.length>3)return 1.5;
@@ -144,7 +149,7 @@ function mount(host,only,at){
     body.push(el("p",{"class":"ys "+["b","y","g","b"][n]},f.format(t)));
     body.push(el("div",{"class":"yc yrow ycal"},[el("time",{},["10:00","09:00","15:30","11:00"][n]),el("div",{},[el("b",{},p[3]),el("span",{},p[0])])]));n++}
   }else if(view==="deals"){
-   d.st.forEach(function(s,i){var c=i===0?[P[1],P[3]]:i===1?[P[0]]:[P[2]],sum=c.reduce(function(a,p){return a+p[2]},0);body.push(el("p",{"class":"ys "+["b","y","g"][i]},[s,el("u",{},MONEY(sum))]));c.forEach(function(p){body.push(who(p,"","",el("strong",{},MONEY(p[2]))))})});
+   d.st.forEach(function(s,i){var c=i===0?[P[1],P[3]]:i===1?[P[0]]:[P[2]];body.push(el("p",{"class":"ys "+["b","y","g"][i]},[s,el("u",{},MONEY.apply(null,c.map(function(p){return p[2]})))]));c.forEach(function(p){body.push(who(p,"","",el("strong",{},MONEY(p[2]))))})});
   }else{
    var S=L==="ar"?["جوجل","واتساب","إنستغرام"]:["Google","WhatsApp","Instagram"];S.push(UI.ref);
    body.push(el("p",{"class":"ys b"},UI.src));
@@ -182,7 +187,7 @@ function mount(host,only,at){
  function seek(){var q=box.value.trim();if(!q){rows=[];list.textContent="";return close()}
   rows=find(q).map(function(r){return{k:r.k,w:r.w,s:r.s}});on=0;list.textContent="";
   var sure=rows.length&&rows[0].s<4.6,own={k:"other",own:q};rows=sure?rows.concat(own):[own].concat(rows.slice(0,3));
-  rows.forEach(function(r,i){var same=r.k!=="other"&&plain(r.w)===plain(D[r.k].n);
+  rows.forEach(function(r,i){var same=r.k!=="other"&&(!mine(r.k,r.w)||plain(r.w)===plain(D[r.k].n));
    list.appendChild(el("button",{type:"button",id:"yours-l"+i,role:"option",tabindex:"-1",on:function(){pick(r.k,r.own)}},[ico(r.k),
     el("span",{},r.own?[el("b",{dir:"auto"},UI.own.replace("{q}",function(){return q})),el("small",{},UI.ownSub)]:[bold(same?D[r.k].n:r.w.charAt(0).toUpperCase()+r.w.slice(1)),same?null:el("small",{},D[r.k].n)])]))});
   list.hidden=false;tilesBox.hidden=true;wipe.hidden=false;box.setAttribute("aria-expanded","true");mark()}
