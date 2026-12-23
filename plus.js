@@ -20,13 +20,13 @@ var W={en:{m:"a month",y:"a year",o:"once",usd:"charged in US dollars",about:"Ab
   setup:{basic:"Un appel de 5 minutes avec notre équipe pour tout mettre en place",premium:"Un appel de mise en place avec Daly, le fondateur"}},
  ar:{m:"بالشهر",y:"بالسنة",o:"مرة وحدة",usd:"والدفع بالدولار الأمريكي",about:"تقريباً ",eq:"يعني {m} بالشهر، وتوفّر {s} بالسنة.",
   setup:{basic:"مكالمة إعداد 5 دقائق مع فريقنا بعد الدفع",premium:"مكالمة إعداد مع دالي، المؤسس، بعد الدفع"}}}[L];
-function usd(html){var m=/\$([\d,]+)/.exec(html||"");return m?+m[1].replace(/,/g,""):0}
-function money(v){return "$"+num(Math.round(v),0)}
+function usd(html){var t=(html||"").replace(/<[^>]+>/g," "),m=/\d[\d,.\s\u00a0\u202f]*/.exec(t);return m?+m[0].replace(/[^\d]/g,""):0}
+function money(v){return L==="fr"?num(Math.round(v),0)+"\u00a0$":"$"+num(Math.round(v),0)}
 var yearly=function(){var b=document.querySelector('[data-period="year"]');return !!(b&&b.getAttribute("aria-pressed")==="true")};
 [].forEach.call(document.querySelectorAll(".plan"),function(card){
   var price=card.querySelector(".price");if(!price)return;
   var m=usd(price.dataset.m),y=usd(price.dataset.y),once=!price.dataset.m?usd(price.innerHTML):0;
-  var hint=document.createElement("p");hint.className="loc";price.insertAdjacentElement("afterend",hint);
+  var hint=document.createElement("p");hint.className="loc";var tri=card.querySelector(".tri");(tri||price).insertAdjacentElement("afterend",hint);
   function draw(){var Y=yearly()&&y,parts=[];
     if(Y&&m)parts.push(W.eq.replace("{m}",money(y/12)).replace("{s}",money(m*12-y)));
     var base=once||(Y?y:m),per=once?W.o:Y?W.y:W.m;
@@ -40,37 +40,30 @@ var yearly=function(){var b=document.querySelector('[data-period="year"]');retur
 /* the Questions helper */
 var Q={en:{open:"Questions?",title:"Quick answers",note:"Automatic helper with set answers, not a person. A person answers at",close:"Close",back:"Other questions",
   plans:"See plans",items:[
-  ["price","What does it cost?",function(){return "Basic is $54 a month, Premium $211 a month, and Own is $995 once."+(cur?" That is about "+local(54)+", "+local(211)+" and "+local(995)+".":"")+" Yearly plans give you 2 months free. Prices include tax where it applies, and you pay by card or the methods shown at checkout."}],
+  ["price","What does it cost?",function(){return "Basic is $54 a month, Premium $211 a month, and Own is $995 once."+(cur?" That is about "+local(54)+", "+local(211)+" and "+local(995)+".":"")+" Yearly plans give you 2 months free."+payText()}],
   ["which","Basic or Premium?","With Basic the assistant writes your follow-ups and you send them. With Premium you say yes and the assistant does it: it moves the deal and creates the task. Premium also has our stronger assistant model, priority support and a monthly check-in on your setup."],
-  ["start","How fast can I start?","The same day. Pick your plan, tell us your business in one short form, and your workspace is built for it. Your sign-in link arrives by email, and a setup call with us follows."],
-  ["lang","Does it work in Arabic?","Yes. Your workspace opens in English first, and we switch on Arabic when we set it up with you. A few words still show in English."],
-  ["send","Does it send messages by itself?","No. It writes and suggests. You read the message and send it yourself."],
-  ["cancel","Can I cancel?","Yes, any time, from your account or by email. Your plan runs to the end of the month or year you already paid for, and you are not charged again."],
-  ["data","Is my data mine?","Yes. Your contacts and deals belong to you, and you can ask us for a full export at any time."]]},
+  ["start","How fast can I start?","The same day. Pick your plan, tell us your business in one short form, and your workspace is built for it. Your sign-in link arrives by email, and a setup call with us follows."]]},
  fr:{open:"Des questions ?",title:"Réponses rapides",note:"Aide automatique aux réponses fixes, pas une personne. Une personne répond à",close:"Fermer",back:"Autres questions",
   plans:"Voir les offres",items:[
-  ["price","Combien ça coûte ?",function(){return "Basic coûte 54 $ par mois, Premium 211 $ par mois, et Own 995 $ une seule fois."+(cur?" Soit environ "+local(54)+", "+local(211)+" et "+local(995)+".":"")+" À l’année, 2 mois sont offerts. Les prix incluent les taxes là où elles s’appliquent, et vous payez par carte ou avec les moyens affichés au paiement."}],
-  ["which","Basic ou Premium ?","Avec Basic, l’assistant rédige vos relances et vous les envoyez. Avec Premium, vous dites oui et l’assistant le fait : il déplace l’affaire et crée la tâche. Premium a aussi notre assistant le plus performant, une assistance prioritaire et un point mensuel sur vos réglages."],
-  ["start","En combien de temps je démarre ?","Le jour même. Choisissez votre offre, présentez votre activité dans un court formulaire, et votre espace est préparé pour elle. Votre lien de connexion arrive par e-mail, puis un appel de mise en place avec nous."],
-  ["lang","L’application est-elle en français ?","Oui. Quelques libellés s’affichent encore en anglais."],
-  ["send","L’assistant envoie-t-il des messages tout seul ?","Non. Il rédige et propose. Vous relisez le message et vous l’envoyez vous-même."],
-  ["cancel","Puis-je arrêter ?","Oui, quand vous voulez, depuis votre compte ou par e-mail. Votre offre reste active jusqu’à la fin de la période déjà payée, et rien n’est prélevé ensuite."],
-  ["data","Mes données sont-elles à moi ?","Oui. Vos contacts et vos affaires vous appartiennent, et vous pouvez nous demander un export complet à tout moment."]]},
+  ["price","Combien ça coûte ?",function(){return "Basic coûte 54 $ par mois, Premium 211 $ par mois, et Own 995 $ une seule fois."+(cur?" Soit environ "+local(54)+", "+local(211)+" et "+local(995)+".":"")+" À l’année, 2 mois sont offerts."+payText()}],
+  ["which","Basic ou Premium ?","Avec Basic, l’assistant rédige vos relances et vous les envoyez. Avec Premium, vous dites oui et l’assistant s’en charge : il fait avancer l’affaire et crée la tâche. Premium a aussi notre assistant le plus performant, une assistance prioritaire et un point chaque mois sur vos réglages."],
+  ["start","En combien de temps je démarre ?","Le jour même. Choisissez votre offre, présentez votre activité dans un court formulaire, et votre espace est préparé pour elle. Votre lien de connexion arrive par e-mail, puis un appel de mise en place avec nous."]]},
  ar:{open:"عندك سؤال؟",title:"أجوبة سريعة",note:"مساعد تلقائي بأجوبة جاهزة، مو شخص. يرد عليك شخص على",close:"إغلاق",back:"أسئلة ثانية",
   plans:"شوف الباقات",items:[
-  ["price","كم السعر؟",function(){return "الأساسية 54 دولار بالشهر، والمميزة 211 دولار بالشهر، وملكك 995 دولار مرة وحدة."+(cur?" يعني تقريباً "+local(54)+" و"+local(211)+" و"+local(995)+".":"")+" والاشتراك السنوي فيه شهرين مجاناً. الأسعار تشمل الضريبة وين ما تنطبق، وتدفع بالبطاقة أو بالطرق اللي تطلع لك عند الدفع."}],
-  ["which","الأساسية ولا المميزة؟","في الأساسية المساعد يكتب لك المتابعة وأنت ترسلها. في المميزة تقول تم والمساعد ينفّذ: ينقل الصفقة ويضيف المهمة. والمميزة فيها أقوى نموذج مساعد عندنا، وندعمك أول، ونراجع معك إعداداتك كل شهر."],
-  ["start","متى أقدر أبدأ؟","في نفس اليوم. اختر باقتك، وعرّفنا على شركتك في نموذج قصير، ونجهّز مساحتك على مقاس شغلك. يوصلك رابط الدخول بالبريد، وبعدها مكالمة إعداد معنا."],
-  ["lang","التطبيق بالعربي؟","نعم. تفتح مساحتك بالإنجليزي أول، ونشغّل لك العربي وقت التجهيز، وفيه كم كلمة باقي تطلع بالإنجليزي."],
-  ["send","هل المساعد يرسل رسائل من نفسه؟","لا. يكتب ويقترح، وأنت تقرا الرسالة وترسلها بنفسك."],
-  ["cancel","أقدر أوقف الاشتراك؟","نعم، في أي وقت، من حسابك أو بالإيميل. وتبقى باقتك شغالة لين نهاية الشهر أو السنة اللي دفعتها، وما ينخصم منك شي بعدها."],
-  ["data","بياناتي لمن؟","لك أنت. عملاءك وصفقاتك ملكك، وتقدر تطلب منا نسخة كاملة في أي وقت."]]}}[L];
+  ["price","كم السعر؟",function(){return "الأساسية 54 دولار بالشهر، والمميزة 211 دولار بالشهر، وملكك 995 دولار مرة وحدة."+(cur?" يعني تقريباً "+local(54)+" و"+local(211)+" و"+local(995)+".":"")+" والاشتراك السنوي فيه شهرين مجاناً."+payText()}],
+  ["which","الأساسية ولا المميزة؟","في الأساسية المساعد يكتب لك المتابعة وأنت ترسلها. في المميزة تقول له تم ويسويها: ينقل الصفقة ويضيف المهمة. والمميزة فيها أقوى نسخة من المساعد عندنا، وطلباتك لها الأولوية، ونراجع معك إعداداتك كل شهر."],
+  ["start","متى أقدر أبدأ؟","في نفس اليوم. اختر باقتك، وعرّفنا على شركتك في نموذج قصير، ونجهّز مساحتك على مقاس شغلك. يوصلك رابط الدخول بالبريد، وبعدها مكالمة إعداد معنا."]]}}[L];
+var faq=[].slice.call(document.querySelectorAll("#faq details")).filter(function(d){return !d.querySelector("a")});
+function payText(){var d=faq.filter(function(d){return /pay|paiement|أدفع/i.test(d.querySelector("summary").textContent)})[0];return d?" "+d.querySelector("p").textContent:""}
+faq.forEach(function(d,i){Q.items.push(["faq"+i,d.querySelector("summary").textContent,d.querySelector("p").textContent])});
 var track=function(n,w){if(window.fbTrack)fbTrack(n,w)};
 var box=document.createElement("div");box.className="askq";box.dir=L==="ar"?"rtl":"ltr";
 box.innerHTML='<button type="button" class="askq-b" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span></span></button><div class="askq-p" role="dialog" hidden><div class="askq-h"><b></b><button type="button" class="askq-x"></button></div><div class="askq-c"></div><p class="askq-n"></p></div>';
 document.body.appendChild(box);
 var b=box.querySelector(".askq-b"),pnl=box.querySelector(".askq-p"),c=box.querySelector(".askq-c"),x=box.querySelector(".askq-x");
 b.querySelector("span").textContent=Q.open;box.querySelector(".askq-h b").textContent=Q.title;x.textContent="×";x.setAttribute("aria-label",Q.close);pnl.setAttribute("aria-label",Q.title);
+var hd=document.querySelector('a[data-cta="hero_demo"]');
+if(hd&&document.getElementById("demo")){var dl=document.createElement("a");dl.className="btn alt askq-d";dl.href="#demo";dl.dataset.cta="ask_app_link";dl.textContent=hd.textContent;dl.onclick=function(){shut()};pnl.insertBefore(dl,box.querySelector(".askq-n"))}
 var n=box.querySelector(".askq-n");n.textContent=Q.note+" ";var ml=document.createElement("a");ml.href="mailto:hello@fullbackapp.com";ml.innerHTML="<bdi>hello@fullbackapp.com</bdi>";n.appendChild(ml);
 function list(){c.innerHTML="";Q.items.forEach(function(it){var q=document.createElement("button");q.type="button";q.className="askq-q";q.textContent=it[1];q.onclick=function(){answer(it)};c.appendChild(q)})}
 function answer(it){track("ask_q",it[0]);c.innerHTML="";

@@ -161,13 +161,15 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}fo
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:36px;counter-reset:n}.three div{border-top:2px solid var(--gold);padding-top:18px;counter-increment:n}.three h3:before{content:counter(n) ". "}.three p{color:var(--mute);margin:0}
 @media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
 .top .lng{margin-inline-start:auto;display:flex;gap:4px;font-size:14px}.top .lng a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--mute)}.top .lng a[aria-current]{color:var(--ink);font-weight:600}.top .lng+.btn{margin-inline-start:0;min-height:44px}
-@media(max-width:480px){.top .in{gap:8px}.top .lng a{padding:0 6px}.top .btn{padding:0 13px}}
+@media(max-width:480px){.top .in{gap:8px}.top .lng a{padding:0 6px}.top .btn{padding:0 13px;white-space:nowrap}}
+@media(max-width:350px){.logo{font-size:17px;gap:6px}.top .in{gap:4px;padding-inline:12px}.top .lng{gap:0}.top .btn{padding:0 11px;font-size:13px}}
 summary{min-height:32px}
 [lang=ar] body,[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .lead,[lang=ar] .btn,[lang=ar] .tag{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;letter-spacing:0}[lang=ar] h1,[lang=ar] h2{line-height:1.25}[lang=ar] .price{font-family:"Inter Tight",sans-serif}[lang=ar] .price small{font-family:"IBM Plex Sans Arabic",sans-serif}
 .fctl{bottom:-60px;left:0;right:0}.film:has(.fctl:not([hidden])){margin-bottom:60px}
 .meta span:before{margin-right:0;margin-inline-end:8px}
 .plan .tri{font:600 14px Inter,sans-serif;color:var(--gold);margin:8px 0 0}.plan .tri[hidden]{display:none}[dir=rtl] .tri{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
-/* 20 Dec 2026 audit: quiet demo link, local price, setup call line, Questions helper */
+
+/* 20 Dec 2026 audit: local price, setup call line, Questions helper */
 .plan .loc{font-size:13.5px;color:var(--mute);margin:-2px 0 0}.plan.pro .loc{color:#9fb0c8}.plan .loc[hidden]{display:none}
 .plan li.setup span{font-weight:600}
 .askq{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;font-size:15px}
@@ -183,3 +185,4 @@ summary{min-height:32px}
 .askq-n{font-size:12.5px;color:var(--mute);margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
 [dir=rtl] .askq,[lang=ar] .askq{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}[lang=ar] .askq-b,[lang=ar] .askq-q,[lang=ar] .askq-h b{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
 @media print{.askq{display:none}}
+.askq-d{width:100%;margin-top:6px}

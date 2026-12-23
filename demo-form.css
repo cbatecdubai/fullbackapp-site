@@ -1,0 +1,24 @@
+/* Fullback demo request form (demo-form.js). Uses the site's own colours from style.css. */
+.fbd{max-width:560px;margin:0 auto}
+.fbd h2{margin:0 0 8px}
+.fbd .lead{margin:0 0 20px}
+.fbd-form{display:grid;gap:14px}
+.fbd-f{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--ink)}
+.fbd-f input{font:inherit;font-weight:400;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fbd-f input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fbd[dir=rtl] .fbd-f input[type=tel]{text-align:right}
+.fbd-form .btn{margin:4px 0 0;width:100%;min-height:50px;font-size:16px}
+.fbd-form .btn[disabled]{opacity:.6;cursor:default}
+.fbd-err{margin:0;color:#c0392b;font-size:14px}
+.fbd-pick{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbd-pick legend{font-weight:600;font-size:15px;color:var(--ink);padding:0;margin-bottom:6px}
+.fbd-pick label{position:relative;display:block;cursor:pointer}
+.fbd-pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.fbd-pick span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.fbd-pick input:checked+span{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.fbd-pick input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.fbd-done{margin:8px 0 0;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.fbd-done strong{font-size:19px}
+.fbd-done p{margin:8px 0 0}
+.fbd-done .btn{margin:16px 0 0;width:100%;text-align:center}
+.fbd [hidden]{display:none!important}
