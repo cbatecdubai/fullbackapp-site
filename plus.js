@@ -70,7 +70,7 @@ function answer(it){track("ask_q",it[0]);c.innerHTML="";
   var h=document.createElement("p");h.className="askq-qa";h.textContent=it[1];var a=document.createElement("p");a.textContent=typeof it[2]==="function"?it[2]():it[2];
   var row=document.createElement("div");row.className="askq-r";
   var go=document.createElement("a");go.className="btn";
-  go.href="#pricing";go.textContent=Q.plans;go.dataset.cta="ask_plans";go.onclick=function(){shut()};
+  var hp=document.querySelector('a[data-cta="hero_plans"]');go.href="#pricing";go.textContent=hp?hp.textContent:Q.plans;go.dataset.cta="ask_plans";go.onclick=function(){shut()};
   var bk=document.createElement("button");bk.type="button";bk.className="btn alt";bk.textContent=Q.back;bk.onclick=list;
   row.appendChild(go);row.appendChild(bk);c.appendChild(h);c.appendChild(a);c.appendChild(row)}
 function openP(){list();pnl.hidden=false;b.setAttribute("aria-expanded","true");box.classList.add("on");track("ask_open",L)}
