@@ -68,6 +68,8 @@ function initials(s,d){var w=s.match(/[A-Za-zÀ-ÿ\u0600-\u06ff0-9]+/g)||[d];
  return w.filter(function(x,i){return!i||!/^(and|et|the)$/i.test(x)}).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase()}
 function link(){var q=["co","t","o","s","g","n"].filter(function(k){return A[k]}).map(function(k){return k+"="+encodeURIComponent(A[k])}).join("&");
  return location.origin+location.pathname.replace(/index\.html$/,"")+"#yours"+(q?"?"+q:"")}
+/* "Get more customers" is in the app from version 1.4.29: live.py writes false here until the App Store has it */
+var GROW=true;
 window.fbYours={get:function(){var d=D&&D[A.t];return{co:A.co,touched:touched,trade:d?ENG[d.f]+(A.o?" ("+A.o+")":A.t!=="other"&&D[A.t].en?" ("+D[A.t].en+")":""):"",slip:A.s?ENG[A.s]:"",goal:A.g?ENG[A.g]:"",raw:{t:A.t,o:A.o,s:A.s,g:A.g},needs:A.n,link:link()}},
  need:function(n){A.n=A.n&&A.n!==n?"both":n}};
 /* the visitor's own money, from the clock of their device: sample prices only, never our plans */
@@ -117,7 +119,7 @@ function mount(host,only,at){
    body.push(el("div",{"class":"yday"},[el("span",{},UI.hello),el("b",{},UI.call.replace("{n}",cleared?3:4).replace("{w}",d.w))]));
    body.push(el("p",{"class":"ys r"},UI.waiting));
    body.push(cleared?el("div",{"class":"yc g"},el("b",{},UI.clear)):el("div",{"class":"yc r"},[el("div",{"class":"yrow"},[el("i",{"class":"yav"},initials(first[0],"")),el("div",{},[el("b",{},first[0]),el("span",{},first[1])]),el("em",{},UI.late)]),el("button",{type:"button","class":"yb",on:function(){go("ask",1)}},UI.write)]));
-   if(A.n==="customers"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.grow),el("span",{},X.soon),el("button",{type:"button","class":"yb",on:function(){go("grow",1)}},X.see)]));
+   if(GROW&&(A.n==="customers"||A.n==="both"))body.push(el("div",{"class":"yc yx"},[el("b",{},X.grow),el("span",{},X.soon),el("button",{type:"button","class":"yb",on:function(){go("grow",1)}},X.see)]));
    if(A.n==="expert"||A.n==="both")body.push(el("div",{"class":"yc yx"},[el("b",{},X.exp),el("span",{},X.on),el("button",{type:"button","class":"yb",on:function(){go("expert",1)}},X.give)]));
    body.push(el("p",{"class":"ys b"},UI.planned));
    (cleared?[first]:[]).concat(P.slice(1)).forEach(function(p,i){body.push(who(p,"","",el("strong",{},MONEY(p[2]))))});
@@ -200,7 +202,7 @@ function mount(host,only,at){
  var q2=el("div",{});
  function problems(){q2.replaceChildren(group("s",trade().k.map(function(x){return[SLIPOF[x[0]],x[1],x[0]]}),"yrows",function(r){cleared=false;go(r[2]);soon()}))}
  problems();card(UI.q[1],UI.sub[1],[q2]);
- card(NEED[0],NEED[1],[group("n",NEED[2],"yrows",function(r){go(r[0]==="both"?"today":r[0]==="customers"?"grow":"expert");soon()})]);
+ if(GROW)card(NEED[0],NEED[1],[group("n",NEED[2],"yrows",function(r){go(r[0]==="both"?"today":r[0]==="customers"?"grow":"expert");soon()})]);
  var nf=el("form",{"class":"yname"},[name,el("button",{type:"submit","class":"btn"},UI.next),el("button",{type:"button","class":"yz",on:function(){name.value=A.co="";fit();draw();show(cards.length,1)}},UI.skip)]);
  nf.addEventListener("submit",function(e){e.preventDefault();name.blur();show(cards.length,1)});
  card(UI.q[2],UI.sub[2],[nf]);
@@ -231,14 +233,14 @@ window.fbTrades=function(d){D=d;waits.splice(0).forEach(function(f){f()})};
 (function(){var s=document.createElement("script");s.src=here.replace(/yours\.js/,"trades-"+L+".js");s.onerror=function(){var h=document.querySelector("[data-fb-yours]"),b=h&&h.closest("section");if(b)b.hidden=true};document.head.appendChild(s)})();
 function known(t){return OLD[t]||(D[t]?t:"")}
 /* the private page (my.js): the phone alone, filled from what they already told us */
-window.fbYours.show=function(host,d){ready(function(){["co","t","o","s","g"].forEach(function(k){A[k]=tidy(d[k],60)});A.t=known(A.t);A.n=NEED[2].some(function(x){return x[0]===d.needs})?d.needs:"";
+window.fbYours.show=function(host,d){ready(function(){["co","t","o","s","g"].forEach(function(k){A[k]=tidy(d[k],60)});A.t=known(A.t);A.n=NEED[2].some(function(x){return x[0]===d.needs})?d.needs:"";if(!GROW)A.n=/^(expert|both)$/.test(A.n)?"expert":"";
  view=A.n?"today":viewOf(A.s)||"today";mount(host,true)})};
 function boot(){
  var h=document.querySelector("[data-fb-yours]");if(!h)return;
  var m=/^#yours\?(.*)$/.exec(location.hash);
  if(m){var q=new URLSearchParams(m[1]);A.co=tidy(q.get("co"),60);A.t=known(q.get("t"));if(A.t==="other")A.o=tidy(q.get("o"),60);
   if(viewOf(q.get("s"))){A.s=q.get("s");view=viewOf(A.s)}
-  if(/^(more|fast|time|team)$/.test(q.get("g")))A.g=q.get("g");if(NEED[2].some(function(x){return x[0]===q.get("n")}))A.n=q.get("n");touched=!!(A.co||A.t)}
+  if(/^(more|fast|time|team)$/.test(q.get("g")))A.g=q.get("g");if(NEED[2].some(function(x){return x[0]===q.get("n")}))A.n=q.get("n");if(!GROW)A.n=/^(expert|both)$/.test(A.n)?"expert":"";touched=!!(A.co||A.t)}
  mount(h,false,touched?9:0);if(m){var y=document.getElementById("yours");if(y)y.scrollIntoView()}
 }
 ready(function(){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot()});

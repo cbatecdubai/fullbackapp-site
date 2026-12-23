@@ -91,6 +91,8 @@
 .pfilm :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hfilm{background:none;padding:0}.hfilm .pfilm{width:min(340px,100%)}.hfilm .pai{color:var(--mute);margin:0}
 .hero.home h1{max-width:20ch;font-size:clamp(33px,4.2vw,52px);text-wrap:balance}
+/* the French headline is longer: 28 letters on its longest line, three lines on every size */
+html[lang=fr] .hero.home h1{max-width:none;font-size:clamp(23px,3.6vw,50px)}@media(max-width:860px){html[lang=fr] .hero.home h1{font-size:clamp(23px,7.3vw,44px)}}
 .p3{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:520px}.p3 a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .1s,border-color .15s}.p3 a:active{transform:scale(.98)}@media(hover:hover){.p3 a:hover{border-color:var(--gold)}}
 .p3 svg,.pi svg{flex:none;width:44px;height:44px;padding:10px;border-radius:13px;background:var(--navy);fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.p3 b{display:block;font-size:17px;font-weight:600;line-height:1.25}.p3 small{display:block;font-size:14.5px;line-height:1.35;color:var(--mute);margin-top:2px}
 .pi{display:block;margin-bottom:14px}.pi svg{width:52px;height:52px;padding:12px;border-radius:16px}
@@ -116,7 +118,7 @@ html:not([dir=rtl]) :is([data-fb-film],[data-fb-film-x]) .pcov{place-items:end c
 .nw{white-space:nowrap}.shot img{background:#e9eff7}
 .ptry{max-width:62ch;margin:14px auto 0;font-size:17px;line-height:1.5;font-weight:500;color:var(--ink);text-align:center;text-wrap:pretty}
 .mored,.mored:last-child{border:0;padding:0}.mored summary{display:none}.pexp.solo{grid-template-columns:minmax(0,1fr)}
-.hpix{display:grid;gap:14px;align-content:center;padding:28px}.hpix img{width:100%;height:auto;border-radius:16px;background:#e9eff7}
+.hpix{display:grid;place-items:center;background:none;padding:0}.hpix img{width:min(320px,100%);height:auto}
 @media(min-width:861px){.pexp.solo .pdo{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.hpix{display:none}.part .in{padding-block:0}.pains{gap:36px;margin-top:28px}.part .shot{padding:10px;border-radius:20px}.part .shot.tall{max-height:250px;overflow:hidden;align-items:flex-start}
 .pexp .pfilm{width:min(236px,100%)}.mored,.mored:last-child{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
