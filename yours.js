@@ -54,6 +54,7 @@ auto:["كراج، بيع وتأجير سيارات",["جديد","أرسلنا ا
 pro:["محاسبة، محاماة، استشارات",["جديد","اجتماع","عرض"],[["شركة الريادة","محاسبة شهرية"],["عبير القحطاني","مراجعة عقد"],["يوسف الأنصاري","تأسيس شركة"],["نادي القمة","رواتب 12 موظف"]],"السلام عليكم، معك {co}. وصلكم عرضنا للمحاسبة الشهرية. فيه نقطة تحبون أوضحها قبل ما تقررون؟"],
 food:["مطعم، تموين",["جديد","أرسلنا المنيو","مؤكد"],[["هيا السبيعي","زواج، 120 ضيف"],["مكتب أطلس","غداء كل خميس"],["سامي فاروق","عيد ميلاد، 25 شخص"],["مدرسة النهر","حفلة نهاية السنة"]],"هلا هيا، معك {co}. شفتي منيو الزواج؟ حياك تذوقينه عندنا هالأسبوع."],
 other:["مجال ثاني",["جديد","أرسلنا العرض","تم"],[["بدر المطيري","ينتظر السعر"],["نوف الحمد","تبي نتصل فيها"],["مجموعة الميناء","يبون اجتماع"],["طارق عادل","جاء عن طريق عميل"]],"هلا بدر، معك {co}. حبيت أتابع معك السعر اللي أرسلناه. فيه سؤال أقدر أجاوبك عليه اليوم؟"]}}[L];
+/* these exact words are read by YOURS_TRADE and YOURS_SLIP in lead-intake/first_touch.py: change both in the same run */
 var ENG={quotes:"quotes nobody follows up",words:"does not know what to write",spread:"leads spread everywhere",ads:"cannot tell which ads work",more:"more customers",fast:"answer faster",time:"time back",team:"see what the team does",
  home:"Plumbing, AC, electrical",clean:"Cleaning, pest control",estate:"Real estate",clinic:"Clinic, dentist",beauty:"Salon, spa, barber",auto:"Garage, car sales, rental",pro:"Accounting, law, consulting",food:"Restaurant, catering",other:"Something else"};
 var A={co:"",t:"",o:"",s:"",g:""},view="today",cleared=false,touched=false;
