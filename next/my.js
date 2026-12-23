@@ -78,9 +78,9 @@ function draw(film,html){
  load(BASE+"checkout.js?v=14");
  var once=function(){["pointerdown","scroll","keydown"].forEach(function(e){removeEventListener(e,once)});tell("opened")};
  ["pointerdown","scroll","keydown"].forEach(function(e){addEventListener(e,once,{passive:true})})}
-/* second way out for someone not ready to buy: smaller, after the plans, our one booking link with his first name filled in */
+/* second way out for someone not ready to buy: smaller, after the plans, our one booking link; no name in the address, the booking page asks for it */
 function meet(){return el("div",{"class":"pmeet"},[el("p",{},[el("b",{},W.meet)," "+W.meetl]),el("a",{"class":"tx","data-cta":"page_meeting",target:"_blank",rel:"noopener",
- href:"https://calendly.com/cbatec/meeting?utm_source=fullback_page&utm_content="+(D.needs||"none")+(D.first?"&name="+encodeURIComponent(D.first):"")},W.meetb)])}
+ href:"https://calendly.com/cbatec/meeting?utm_source=fullback_page&utm_content="+(D.needs||"none")},W.meetb)])}
 /* one film box: segments on top, tap to play or pause, and buttons between the parts */
 function player(seq,film,app){var at=0,wide=film.wide||[],v=el("video",{playsinline:"","webkit-playsinline":"",preload:"metadata"}),bar=el("div",{"class":"pbar","aria-hidden":"true"}),PL=film.sound?W.play:W.resume,lab=el("span",{},PL),
   cov=el("button",{type:"button","class":"pcov"},lab),end=el("div",{"class":"pend",hidden:""}),b=el("div",{"class":"pfilm",dir:"ltr"},[v,bar,cov,end]),chips=el("div",{"class":"pparts",role:"group"});
