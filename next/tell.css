@@ -109,3 +109,5 @@
 @media(max-width:560px){.hero.home .ctas .btn{width:100%}}
 html:not([dir=rtl]) :is([data-fb-film],[data-fb-film-x]) .pcov{place-items:end center;padding-bottom:11%}html[dir=rtl] .hfilm .pcov{padding-top:38%}
 @media(max-width:560px){.part .grid{margin-top:36px}.part .grid div{padding:15px 0}}
+
+.pfilm.load .pbar{animation:pwait 1s ease-in-out infinite alternate}@keyframes pwait{from{opacity:1}to{opacity:.35}}@media(prefers-reduced-motion:reduce){.pfilm.load .pbar{animation:none}}

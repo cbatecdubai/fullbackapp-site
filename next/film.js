@@ -15,7 +15,7 @@ function set(i,play){at=i;var w=wide.indexOf(seq[i])>=0&&matchMedia("(min-width:
  [].forEach.call(bar.children,function(s,j){s.firstChild.style.width=j<i?"100%":"0"});
  if(!o.choices){[].forEach.call(chips.children,function(c,j){c.setAttribute("aria-pressed",j===i);if(j===i)chips.scrollLeft+=c.getBoundingClientRect().left+c.offsetWidth/2-chips.getBoundingClientRect().left-chips.clientWidth/2});
   skip.hidden=i===seq.length-1;if(!skip.hidden)skip.textContent=W.next.replace("{p}",W.parts[seq[i+1]])}
- state();if(play)v.play().catch(state)}
+ state();if(play){b.classList.add("load");v.play().catch(state)}}
 function state(){var run=!v.paused&&!v.ended;cov.classList.toggle("run",run);lab.textContent=v.currentTime>0||at||cur?W.resume:PL;cov.setAttribute("aria-label",run?W.pause:lab.textContent)}
 function open(c){cur=c;seq=c.seq;segs();if(o.on)o.on(c.k);set(0,true);
  var r=b.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)b.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
@@ -31,4 +31,7 @@ segs();
 if(!o.choices){seq.forEach(function(p,i){chips.appendChild(el("button",{type:"button","aria-pressed":"false",on:function(){set(i,true)}},W.parts[p]))});out.push(o.note?el("p",{"class":"pai"},o.note):"",row,chips)}
 else if(o.note)out.push(el("p",{"class":"pai"},o.note));
 set(0,false);
+/* Half the film on screen: fetch it, so the tap plays at once. Never on a data saver. */
+var net=navigator.connection||{};if(window.IntersectionObserver&&!net.saveData&&!/2g/.test(net.effectiveType||"")){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();if(v.preload==="none"){v.preload="auto";if(v.paused&&!v.currentTime&&!v.readyState)v.load()}}},{threshold:.5});io.observe(b)}
+["waiting","playing","pause","ended","emptied"].forEach(function(e){v.addEventListener(e,function(){b.classList.toggle("load",e==="waiting"&&!v.paused)})});
 return{nodes:out,box:b,open:function(k){o.choices.forEach(function(c){if(c.k===k)open(c)})}}};
