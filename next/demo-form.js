@@ -115,9 +115,10 @@ function mount(host){
     f.appendChild(pick);
   }
   /* the business name typed on the demo phone is not asked twice */
-  var coBox = f.querySelector("#fbd-co-" + n), y = document.getElementById("yours-co");
-  if (y) { var typed = false; coBox.addEventListener("input", function(){ typed = true; });
-    var same = function(){ if (!typed) coBox.value = y.value; }; y.addEventListener("input", same); same(); }
+  /* listened for on the whole page: that box can be built after this form */
+  var coBox = f.querySelector("#fbd-co-" + n), typed = false; coBox.addEventListener("input", function(){ typed = true; });
+  var same = function(){ var y = document.getElementById("yours-co"); if (y && !typed) coBox.value = y.value; };
+  document.addEventListener("input", function(e){ if (e.target && e.target.id === "yours-co") same(); }); same();
   var started = false; f.addEventListener("input", function(){ if (!started) { started = true; visit("form_start", ""); } });
   var err = el("p", {"class": "fbd-err", role: "alert", hidden: "hidden"});
   var btn = el("button", {"class": "btn", type: "submit"}, S.send);
