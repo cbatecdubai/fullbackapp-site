@@ -1,5 +1,5 @@
 /* What real visitors do on this site (22 Dec 2026), so the pages can be improved from facts. No cookie, nothing stored on the
-   device, no name or number: one random id that lives only while the page is open. A visit is sent only after a real touch,
+   device, no name or number (only the work email or website a visitor types to book a meeting, meet.js): one random id that lives only while the page is open. A visit is sent only after a real touch,
    scroll or key, so robots and previews do not count. Our own test visits (tah_qa=1) are never sent, except ?visit_test=1,
    which is marked qa. */
 (function(){
@@ -15,11 +15,11 @@ function post(e){
   var f=new FormData();
   f.append("x_channel",test?"qa":"fullback-site");f.append("x_page",(location.host+location.pathname).slice(0,120));f.append("x_sid",sid);
   f.append("x_kind",e[0]);f.append("x_choice",(e[1]||"").slice(0,80));f.append("x_step",String(e[2]));
-  f.append("x_text",tz+"; "+(innerWidth<700?"phone":"computer"));f.append("x_lang",document.documentElement.lang||"en");
+  f.append("x_text",tz+"; "+(innerWidth<700?"phone":"computer")+(e[3]?"; "+e[3]:""));f.append("x_lang",document.documentElement.lang||"en");
   if(ref)f.append("x_ref",ref);if(utm)f.append("x_utm",utm);if(q.get("gclid"))f.append("x_click","gclid");
   try{fetch(URL_,{method:"POST",body:f,mode:"no-cors",keepalive:true}).catch(function(){})}catch(x){}
 }
-function send(kind,choice){if(off)return;var e=[kind,choice,Math.round((Date.now()-t0)/1000)];if(real)post(e);else queue.push(e)}
+function send(kind,choice,text){if(off)return;var e=[kind,choice,Math.round((Date.now()-t0)/1000),text];if(real)post(e);else queue.push(e)}
 window.fbVisit={id:sid,send:send};
 function wake(e){if(real||!e.isTrusted)return;real=true;var w=queue;queue=[];w.forEach(post)}
 ["pointerdown","touchstart","wheel","keydown"].forEach(function(n){addEventListener(n,wake,{passive:true,capture:true})});
