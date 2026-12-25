@@ -49,16 +49,17 @@ function tx(e){return e?e.textContent.replace(/\s+/g," ").trim():""}
 function end(t){return /[.!?؟。]$/.test(t)?t:t+"."}
 var cards=[].slice.call(document.querySelectorAll(".plan"));
 function cardName(c){var h=c.querySelector("h3");return h?tx(h.firstChild):""}
-var faq=[].slice.call(document.querySelectorAll("#faq details")).filter(function(d){return !d.querySelector("a")});
+var faq=[].slice.call(document.querySelectorAll("#faq details")).filter(function(d){return !d.querySelector('a[href*="talentalliancehub"]')});
 function payText(){var d=faq.filter(function(d){return /pay|paiement|أدفع|الدفع/i.test(tx(d.querySelector("summary")))})[0];return d?" "+tx(d.querySelector("p")):""}
 Q.items=[];
 if(cards.length)Q.items.push(["price",Q.price,function(){
   var p=cards.map(function(c){return cardName(c)+": "+tx(c.querySelector(".price"))}).join(", ")+".";
   var loc=cur?" "+Q.about+cards.map(function(c){var pr=c.querySelector(".price");var v=usd(pr.dataset.m||pr.innerHTML);return v?local(v):""}).filter(Boolean).join(", ")+".":"";
   return p+loc+payText()}]);
-if(cards.length>1)Q.items.push(["which",Q.which,function(){return cards.slice(0,2).map(function(c){
-  var li=[].slice.call(c.querySelectorAll("li")).map(tx).filter(function(t,i){return !(i===0&&/Basic|الأساسية/.test(t)&&c!==cards[0])});
-  return cardName(c)+": "+end(tx(c.querySelector(".sub")))+" "+li.map(end).join(" ")}).join("\n\n")}]);
+/* only what differs: Basic's line and its first point, then what Premium adds */
+if(cards.length>1)Q.items.push(["which",Q.which,function(){var b=cards[0],p=cards[1];
+  var bl=[].slice.call(b.querySelectorAll("li:not(.setup)")).map(tx).slice(0,1),pl=[].slice.call(p.querySelectorAll("li:not(.setup)")).map(tx).slice(1);
+  return cardName(b)+": "+end(tx(b.querySelector(".sub")))+" "+bl.map(end).join(" ")+"\n\n"+cardName(p)+": "+end(tx(p.querySelector(".sub")))+" "+pl.map(end).join(" ")}]);
 var steps=document.querySelector(".three");
 if(steps)Q.items.push(["start",Q.start,function(){return [].slice.call(steps.children).map(function(d){return end(tx(d.querySelector("h3")))+" "+tx(d.querySelector("p"))}).join("\n")}]);
 faq.forEach(function(d,i){Q.items.push(["faq"+i,tx(d.querySelector("summary")),tx(d.querySelector("p"))])});
@@ -68,7 +69,7 @@ box.innerHTML='<button type="button" class="askq-b" aria-expanded="false"><svg v
 document.body.appendChild(box);
 var b=box.querySelector(".askq-b"),pnl=box.querySelector(".askq-p"),c=box.querySelector(".askq-c"),x=box.querySelector(".askq-x");
 b.querySelector("span").textContent=Q.open;box.querySelector(".askq-h b").textContent=Q.title;x.textContent="×";x.setAttribute("aria-label",Q.close);pnl.setAttribute("aria-label",Q.title);
-var hd=document.querySelector('a[data-cta="hero_demo"]')||document.querySelector('a[href="#demo"]');
+var hd=document.querySelector('a[data-cta="hero_demo"]')||document.querySelector('a[data-cta="end_demo"]')||document.querySelector('a[href="#demo"]');
 if(hd&&document.getElementById("demo")){var dl=document.createElement("a");dl.className="btn alt askq-d";dl.href="#demo";dl.dataset.cta="ask_app_link";dl.textContent=hd.textContent;dl.onclick=function(){shut()};pnl.insertBefore(dl,box.querySelector(".askq-n"))}
 var n=box.querySelector(".askq-n");n.textContent=Q.note+" ";var ml=document.createElement("a");ml.href="mailto:hello@fullbackapp.com";ml.innerHTML="<bdi>hello@fullbackapp.com</bdi>";n.appendChild(ml);
 function list(){c.innerHTML="";Q.items.forEach(function(it){var q=document.createElement("button");q.type="button";q.className="askq-q";q.textContent=it[1];q.onclick=function(){answer(it)};c.appendChild(q)})}
@@ -76,7 +77,7 @@ function answer(it){track("ask_q",it[0]);c.innerHTML="";
   var h=document.createElement("p");h.className="askq-qa";h.textContent=it[1];var a=document.createElement("p");a.textContent=typeof it[2]==="function"?it[2]():it[2];a.style.whiteSpace="pre-line";
   var row=document.createElement("div");row.className="askq-r";
   var go=document.createElement("a");go.className="btn";
-  var hp=document.querySelector('a[data-cta="hero_plans"]');go.href="#pricing";go.textContent=hp?hp.textContent:Q.plans;go.dataset.cta="ask_plans";go.onclick=function(){shut()};
+  var hp=document.querySelector('a[data-cta="end_plans"]')||document.querySelector('a[data-cta="hero_plans"]');go.href="#pricing";go.textContent=hp?hp.textContent:Q.plans;go.dataset.cta="ask_plans";go.onclick=function(){shut()};
   var bk=document.createElement("button");bk.type="button";bk.className="btn alt";bk.textContent=Q.back;bk.onclick=list;
   row.appendChild(go);row.appendChild(bk);c.appendChild(h);c.appendChild(a);c.appendChild(row)}
 function openP(){list();pnl.hidden=false;b.setAttribute("aria-expanded","true");box.classList.add("on");track("ask_open",L)}
