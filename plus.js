@@ -37,37 +37,43 @@ var yearly=function(){var b=document.querySelector('[data-period="year"]');retur
   if(ul&&W.setup[p]){var li=document.createElement("li");li.className="setup";li.innerHTML="<span></span>";li.firstChild.textContent=W.setup[p];ul.appendChild(li)}
 });
 
-/* the Questions helper */
+/* the Questions helper: every answer is read from this page (plan cards, setup steps, FAQ), so it never says
+   something the page does not. Only the question labels and the local-currency sentence are written here. */
 var Q={en:{open:"Questions?",title:"Quick answers",note:"Automatic helper with set answers, not a person. A person answers at",close:"Close",back:"Other questions",
-  plans:"See plans",items:[
-  ["price","What does it cost?",function(){return "Basic is $54 a month, Premium $211 a month, and Own is $995 once."+(cur?" That is about "+local(54)+", "+local(211)+" and "+local(995)+".":"")+" Yearly plans give you 2 months free."+payText()}],
-  ["which","Basic or Premium?","With Basic the assistant writes your follow-ups and you send them. With Premium you say yes and the assistant does it: it moves the deal and creates the task. Premium also has our stronger assistant model, priority support and a monthly check-in on your setup."],
-  ["start","How fast can I start?","The same day. Pick your plan, tell us your business in one short form, and your workspace is built for it. Your sign-in link arrives by email, and a setup call with us follows."]]},
+  plans:"See plans",price:"What does it cost?",which:"Basic or Premium?",start:"How fast can I start?",about:"That is about "},
  fr:{open:"Des questions ?",title:"Réponses rapides",note:"Aide automatique aux réponses fixes, pas une personne. Une personne répond à",close:"Fermer",back:"Autres questions",
-  plans:"Voir les offres",items:[
-  ["price","Combien ça coûte ?",function(){return "Basic coûte 54 $ par mois, Premium 211 $ par mois, et Own 995 $ une seule fois."+(cur?" Soit environ "+local(54)+", "+local(211)+" et "+local(995)+".":"")+" À l’année, 2 mois sont offerts."+payText()}],
-  ["which","Basic ou Premium ?","Avec Basic, l’assistant rédige vos relances et vous les envoyez. Avec Premium, vous dites oui et l’assistant s’en charge : il fait avancer l’affaire et crée la tâche. Premium a aussi notre assistant le plus performant, une assistance prioritaire et un point chaque mois sur vos réglages."],
-  ["start","En combien de temps je démarre ?","Le jour même. Choisissez votre offre, présentez votre activité dans un court formulaire, et votre espace est préparé pour elle. Votre lien de connexion arrive par e-mail, puis un appel de mise en place avec nous."]]},
+  plans:"Voir les offres",price:"Combien ça coûte ?",which:"Basic ou Premium ?",start:"En combien de temps je démarre ?",about:"Soit environ "},
  ar:{open:"عندك سؤال؟",title:"أجوبة سريعة",note:"مساعد تلقائي بأجوبة جاهزة، مو شخص. يرد عليك شخص على",close:"إغلاق",back:"أسئلة ثانية",
-  plans:"شوف الباقات",items:[
-  ["price","كم السعر؟",function(){return "الأساسية 54 دولار بالشهر، والمميزة 211 دولار بالشهر، وملكك 995 دولار مرة وحدة."+(cur?" يعني تقريباً "+local(54)+" و"+local(211)+" و"+local(995)+".":"")+" والاشتراك السنوي فيه شهرين مجاناً."+payText()}],
-  ["which","الأساسية ولا المميزة؟","في الأساسية المساعد يكتب لك المتابعة وأنت ترسلها. في المميزة تقول له تم ويسويها: ينقل الصفقة ويضيف المهمة. والمميزة فيها أقوى نسخة من المساعد عندنا، وطلباتك لها الأولوية، ونراجع معك إعداداتك كل شهر."],
-  ["start","متى أقدر أبدأ؟","في نفس اليوم. اختر باقتك، وعرّفنا على شركتك في نموذج قصير، ونجهّز مساحتك على مقاس شغلك. يوصلك رابط الدخول بالبريد، وبعدها مكالمة إعداد معنا."]]}}[L];
+  plans:"شوف الباقات",price:"كم السعر؟",which:"الأساسية ولا المميزة؟",start:"متى أقدر أبدأ؟",about:"يعني تقريباً "}}[L];
+function tx(e){return e?e.textContent.replace(/\s+/g," ").trim():""}
+function end(t){return /[.!?؟。]$/.test(t)?t:t+"."}
+var cards=[].slice.call(document.querySelectorAll(".plan"));
+function cardName(c){var h=c.querySelector("h3");return h?tx(h.firstChild):""}
 var faq=[].slice.call(document.querySelectorAll("#faq details")).filter(function(d){return !d.querySelector("a")});
-function payText(){var d=faq.filter(function(d){return /pay|paiement|أدفع/i.test(d.querySelector("summary").textContent)})[0];return d?" "+d.querySelector("p").textContent:""}
-faq.forEach(function(d,i){Q.items.push(["faq"+i,d.querySelector("summary").textContent,d.querySelector("p").textContent])});
+function payText(){var d=faq.filter(function(d){return /pay|paiement|أدفع|الدفع/i.test(tx(d.querySelector("summary")))})[0];return d?" "+tx(d.querySelector("p")):""}
+Q.items=[];
+if(cards.length)Q.items.push(["price",Q.price,function(){
+  var p=cards.map(function(c){return cardName(c)+": "+tx(c.querySelector(".price"))}).join(", ")+".";
+  var loc=cur?" "+Q.about+cards.map(function(c){var pr=c.querySelector(".price");var v=usd(pr.dataset.m||pr.innerHTML);return v?local(v):""}).filter(Boolean).join(", ")+".":"";
+  return p+loc+payText()}]);
+if(cards.length>1)Q.items.push(["which",Q.which,function(){return cards.slice(0,2).map(function(c){
+  var li=[].slice.call(c.querySelectorAll("li")).map(tx).filter(function(t,i){return !(i===0&&/Basic|الأساسية/.test(t)&&c!==cards[0])});
+  return cardName(c)+": "+end(tx(c.querySelector(".sub")))+" "+li.map(end).join(" ")}).join("\n\n")}]);
+var steps=document.querySelector(".three");
+if(steps)Q.items.push(["start",Q.start,function(){return [].slice.call(steps.children).map(function(d){return end(tx(d.querySelector("h3")))+" "+tx(d.querySelector("p"))}).join("\n")}]);
+faq.forEach(function(d,i){Q.items.push(["faq"+i,tx(d.querySelector("summary")),tx(d.querySelector("p"))])});
 var track=function(n,w){if(window.fbTrack)fbTrack(n,w)};
 var box=document.createElement("div");box.className="askq";box.dir=L==="ar"?"rtl":"ltr";
 box.innerHTML='<button type="button" class="askq-b" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span></span></button><div class="askq-p" role="dialog" hidden><div class="askq-h"><b></b><button type="button" class="askq-x"></button></div><div class="askq-c"></div><p class="askq-n"></p></div>';
 document.body.appendChild(box);
 var b=box.querySelector(".askq-b"),pnl=box.querySelector(".askq-p"),c=box.querySelector(".askq-c"),x=box.querySelector(".askq-x");
 b.querySelector("span").textContent=Q.open;box.querySelector(".askq-h b").textContent=Q.title;x.textContent="×";x.setAttribute("aria-label",Q.close);pnl.setAttribute("aria-label",Q.title);
-var hd=document.querySelector('a[data-cta="hero_demo"]');
+var hd=document.querySelector('a[data-cta="hero_demo"]')||document.querySelector('a[href="#demo"]');
 if(hd&&document.getElementById("demo")){var dl=document.createElement("a");dl.className="btn alt askq-d";dl.href="#demo";dl.dataset.cta="ask_app_link";dl.textContent=hd.textContent;dl.onclick=function(){shut()};pnl.insertBefore(dl,box.querySelector(".askq-n"))}
 var n=box.querySelector(".askq-n");n.textContent=Q.note+" ";var ml=document.createElement("a");ml.href="mailto:hello@fullbackapp.com";ml.innerHTML="<bdi>hello@fullbackapp.com</bdi>";n.appendChild(ml);
 function list(){c.innerHTML="";Q.items.forEach(function(it){var q=document.createElement("button");q.type="button";q.className="askq-q";q.textContent=it[1];q.onclick=function(){answer(it)};c.appendChild(q)})}
 function answer(it){track("ask_q",it[0]);c.innerHTML="";
-  var h=document.createElement("p");h.className="askq-qa";h.textContent=it[1];var a=document.createElement("p");a.textContent=typeof it[2]==="function"?it[2]():it[2];
+  var h=document.createElement("p");h.className="askq-qa";h.textContent=it[1];var a=document.createElement("p");a.textContent=typeof it[2]==="function"?it[2]():it[2];a.style.whiteSpace="pre-line";
   var row=document.createElement("div");row.className="askq-r";
   var go=document.createElement("a");go.className="btn";
   var hp=document.querySelector('a[data-cta="hero_plans"]');go.href="#pricing";go.textContent=hp?hp.textContent:Q.plans;go.dataset.cta="ask_plans";go.onclick=function(){shut()};
