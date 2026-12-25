@@ -4,7 +4,7 @@
 <h1 id="h">You're in. Welcome to Fullback.</h1>
 <p class="lead" id="sub">Your payment went through. Paddle.com, our reseller, emails your receipt.</p>
 <div class="ws" id="s1"><b class="n">1</b><div><h2 id="s1t">Create your workspace</h2><p id="s1p">One minute. Use the same email you paid with. Your workspace is built for you, and your sign-in link arrives by email.</p><a class="btn" id="s1b" href="https://talentalliancehub.com/app">Create my workspace</a></div></div>
-<div class="ws" id="s2"><b class="n">2</b><div><h2 id="s2t">Get the app</h2><p id="s2p">Sign in with the link from your email on your phone and your computer.</p><div class="dl"><a class="btn alt" id="ios" href="https://apps.apple.com/app/id6834166178">iPhone</a><a class="btn alt" id="and" href="https://talentalliancehub.com/fullback/android">Android</a><a class="btn alt" id="dsk" href="https://talentalliancehub.com/fullback/desktop">Computer</a></div></div></div>
+<div class="ws" id="s2"><b class="n">2</b><div><h2 id="s2t">Get the app</h2><p id="s2p">Sign in with the link from your email on your phone and your computer.</p><div class="dl"><a class="btn alt" id="ios" href="https://apps.apple.com/app/id6834166178">iPhone</a><a class="btn alt" id="and" href="https://talentalliancehub.com/fullback/play">Android</a><a class="btn alt" id="dsk" href="https://talentalliancehub.com/fullback/desktop">Computer</a></div><div id="howto" hidden style="margin-top:16px"><video id="howto_v" controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:14px;background:#0b1727"></video><p id="howto_p" style="color:var(--mute);margin:8px 0 0"></p></div></div></div>
 <div class="ws" id="s3"><b class="n">3</b><div><h2 id="s3t">Get set up with us</h2><p id="s3p">A short call where we set it up around your business with you.</p><a class="btn alt" id="s3b" href="https://calendly.com/cbatec/meeting">Book a setup call</a></div></div>
 </div></main>
 <script>(function(){
@@ -38,5 +38,8 @@ if(field){$("ios").href="https://apps.apple.com/app/id6834166475";$("and").style
 if(own){$("s2").style.display="none";$("s3").querySelector("b").textContent="2"}
 if(!founder){$("s3b").style.display="none"}
 var ua=navigator.userAgent,me=/iPhone|iPad|iPod/.test(ua)?"ios":/Android/.test(ua)?"and":"dsk";var a=$(me);if(a)a.className="btn alt me";
+/* 20 Dec 2026: the install guide for HIS phone plays right here, so most buyers are set up before any call (Daly's ask). EN films only until FR and AR exist. */
+if(!field&&!own&&(me==="ios"||me==="and")&&L==="en"){var hv=$("howto_v"),f=me==="ios"?"install_iphone_en":"install_android_en";hv.poster="/videos/"+f+".jpg";hv.src="/videos/"+f+".mp4";$("howto_p").textContent=me==="ios"?"Watch: Fullback on your iPhone in 30 seconds.":"Watch: Fullback on your Android in under a minute.";$("howto").hidden=false;
+ hv.addEventListener("play",function(){if(window.gtag)gtag("event","install_film_play",{film:f})},{once:true});hv.addEventListener("ended",function(){if(window.gtag)gtag("event","install_film_end",{film:f})},{once:true});}
 })();</script>
 </body></html>
