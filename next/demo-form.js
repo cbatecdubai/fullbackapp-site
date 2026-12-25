@@ -71,7 +71,7 @@ var TR = trail();
 var QA = /(^|; )tah_qa=1/.test(document.cookie) || /[?&]tah_qa=1/.test(location.search);
 function css(){
   if (document.getElementById("fb-demo-css")) return;
-  var l = document.createElement("link"); l.id = "fb-demo-css"; l.rel = "stylesheet"; l.href = "/demo-form.css?v=2";
+  var l = document.createElement("link"); l.id = "fb-demo-css"; l.rel = "stylesheet"; l.href = "/demo-form.css?v=3";
   document.head.appendChild(l);
 }
 function el(tag, attrs, text){
@@ -90,8 +90,8 @@ function mount(host){
   css();
   var n = Math.random().toString(36).slice(2, 7);
   var box = el("div", {"class": "fbd", dir: L === "ar" ? "rtl" : "ltr", lang: L});
-  box.appendChild(el("h2", {}, S.title));
-  box.appendChild(el("p", {"class": "lead"}, S.line));
+  var head = el("h2", {}, S.title), line = el("p", {"class": "lead"}, S.line), meet = false;
+  box.appendChild(head); box.appendChild(line);
   var f = el("form", {"class": "fbd-form", novalidate: "novalidate"});
   /* tell.js: the optional voice note, screen recording and files, and the visitor's own page as the answer */
   var tell = window.fbTell && fbTell.mount(f, box);
@@ -124,6 +124,13 @@ function mount(host){
   var btn = el("button", {"class": "btn", type: "submit"}, S.send);
   f.appendChild(err); f.appendChild(btn);
   box.appendChild(f);
+  /* meet.js: "Book a meeting" was pressed, so the same form says what happens next */
+  document.addEventListener("fb:meet", function(e){
+    if (f.hidden) return;
+    meet = true; S = Object.assign({}, S, e.detail);
+    head.textContent = S.title; line.textContent = S.line; if (!btn.disabled) btn.textContent = S.send;
+  });
+  function sent(){ box.dispatchEvent(new CustomEvent("fb:sent", {bubbles: true})); }
   var ok = el("div", {"class": "fbd-done", role: "status", hidden: "hidden"});
   ok.appendChild(el("strong", {}, S.done)); ok.appendChild(el("p", {}, S.now));
   var open = el("a", {"class": "btn", "data-cta": "form_store"}); ok.appendChild(open);
@@ -145,6 +152,7 @@ function mount(host){
                  "Company: " + (co || "not given") + ". WhatsApp: " + ph + ".",
                  "Phone type: " + (phone === "iphone" ? "iPhone" : "Android") + ".",
                  "Asked for: the Fullback app link on WhatsApp." + (window.fbVisit ? " Visit " + fbVisit.id + "." : "")];
+    if (meet) lines.push("Also asked for: a meeting.");
     var click = TR.gclid ? "gclid:" + TR.gclid : TR.gbraid ? "gbraid:" + TR.gbraid : TR.wbraid ? "wbraid:" + TR.wbraid : "";
     if (click) lines.push("Ad click: " + click);
     if (TR.utm_source || TR.utm_campaign || click)
@@ -157,6 +165,7 @@ function mount(host){
       if (mine.goal) lines.push("Wants most: " + mine.goal + ".");
       lines.push("Their own demo: " + mine.link);
     }
+    function fail(){ btn.disabled = false; btn.textContent = S.send; bad(S.e_net, "network"); }
     function classic(){
     var fd = new FormData();
     fd.append("name", "Fullback demo - " + who + (co ? " (" + co + ")" : ""));
@@ -168,17 +177,17 @@ function mount(host){
     /* the CRM answers without cross-site headers, so the reply is not readable here: a request that left is a request sent */
     fetch(CRM, {method: "POST", body: fd, mode: "no-cors", keepalive: true}).then(function(){
       open.href = STORE[phone]; open.textContent = phone === "iphone" ? S.ios : S.android;
-      f.hidden = true; ok.hidden = false; visit("form_sent", phone);
+      f.hidden = true; ok.hidden = false; visit("form_sent", phone); sent();
       if (!QA && window.gtag) try { { gtag("event", "generate_lead", {form: "fullback_demo", lang: L}); gtag("event", "conversion", {send_to: "AW-18610026807/69x8CJ_aytIdELfy-alF"}); } } catch(e){}
     }).catch(function(){ btn.disabled = false; btn.textContent = S.send; bad(S.e_net, "network"); });
     }
-    if (!tell) return classic();
+    if (!tell) return window.FB_TRY ? fail() : classic();   /* the test copy never reaches the real list */
     var m = mine || {}, raw = m.raw || {};
     tell.send({who: name, co: co, phone: ph, lang: L, t: raw.t, o: raw.o, s: raw.s, g: raw.g, needs: m.needs, trade: m.touched ? m.trade : "", slip: m.touched ? m.slip : "",
       goal: m.touched ? m.goal : "", demo: m.touched ? m.link : "", device: phone, path: location.pathname, visit: window.fbVisit ? fbVisit.id : "", click: click,
       utm: (/^UTM[^:]*: (.*)$/m.exec(lines.join("\n")) || [])[1], tah_qa: QA ? "1" : ""}, function(ok){
-        if (!ok) return classic();             /* our page server did not answer: the request still reaches us the old way */
-        f.hidden = true; visit("form_sent", phone);
+        if (!ok) return window.FB_TRY ? fail() : classic();             /* our page server did not answer: the request still reaches us the old way */
+        f.hidden = true; visit("form_sent", phone); sent();
         if (!QA && !window.FB_TRY && window.gtag) try { gtag("event", "generate_lead", {form: "fullback_demo", lang: L}); gtag("event", "conversion", {send_to: "AW-18610026807/69x8CJ_aytIdELfy-alF"}); } catch(e){}
       }, function(why){ btn.disabled = false; btn.textContent = S.send; bad(why || S.e_net, "network"); });
   });
