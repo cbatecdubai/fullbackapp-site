@@ -26,7 +26,7 @@ function next(k){var x=k==="xpert";return[el("p",{},T.say[k]),x?el("a",{"class":
  el("a",{"class":"tx pbook",href:MEET,target:"_blank",rel:"noopener","data-cta":"film_meet_"+k},T.meet)]}
 function mount(box,o){if(!box)return;var w=Object.assign({},T,o.play?{play:o.play}:{});var f=fbFilm({w:w,seq:o.seq,sound:L!=="ar",lang:L,base:"/next/",choices:o.choices,note:o.note,on:log,end:o.end});
  box.textContent="";f.nodes.forEach(function(n){if(n)box.appendChild(n)});return f}
-mount(d.querySelector("[data-fb-film]"),{seq:SEQ.main,note:T.note,choices:["app","more","xpert"].map(function(k){return{k:k,label:T.parts[k],time:T.time[k],seq:SEQ[k]}}),
- end:function(c,pick){return c?next(c.k):[el("p",{},T.ask),pick()]}});
+/* the first film ("main") names the expert and the part on more customers, which are not on this page now: "app" plays alone */
+mount(d.querySelector("[data-fb-film]"),{seq:SEQ.app,play:T.px.replace(/\d+/,parseInt(T.time.app,10)),note:T.note,choices:[],end:function(){return next("app")}});
 mount(d.querySelector("[data-fb-film-x]"),{seq:SEQ.xpert,play:T.px,choices:[],end:function(){return next("xpert")}});
 })();
