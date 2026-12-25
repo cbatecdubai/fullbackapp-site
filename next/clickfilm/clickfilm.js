@@ -3,6 +3,8 @@
 (function(){
 var F=window.FILM,box=document.querySelector("[data-clickfilm]");if(!F||!box)return;
 var BASE=box.dataset.base||"film/",BUY=box.dataset.buy||"https://fullbackapp.com/?buy=basic";
+/* phones get the light copies in s/: a quarter of the size, same look */
+var VID=BASE+(matchMedia("(max-width:860px)").matches||navigator.connection&&navigator.connection.saveData?"s/":"");
 var first=new Date();first.setDate(first.getDate()+7);var DAY=first.toLocaleDateString("en-GB",{day:"numeric",month:"long"}); /* the same sum the checkout page does */
 var P={day:["See who needs you today","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"],msg:["Get a message written","M4 5h16v11H9l-5 4zM8 9h8M8 12h5"],cal:["Keep every appointment","M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"],
 more:["Get more customers","M4 19V9M10 19V5M16 19v-7M21 19H3"],expert:["Add an expert","M5 13v-1a7 7 0 0 1 14 0v1M5 13h3v5H5zM16 13h3v5h-3zM19 18c0 2-2 3-5 3"],price:["What it costs","M12 3v18M16 7.500C16 5.500 8 5 8 8.500S16 12 16 15.500 8 19 8 16.500"]};
@@ -31,7 +33,7 @@ function icons(){bp.innerHTML=svg(v.paused&&!spot?IC.play:IC.pause,v.paused&&!sp
 function freeze(){if(!v.videoWidth)return;snap.width=v.videoWidth/2;snap.height=v.videoHeight/2;try{snap.getContext("2d").drawImage(v,0,0,snap.width,snap.height);snap.classList.add("on")}catch(e){}}
 function play(){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="AbortError")return;if(!v.muted){v.muted=true;heard=false;v.play().catch(function(){})}icons()})}
 function unspot(){clearTimeout(wait);if(spot){spot.remove();spot=null}}
-function open(k){log("play_"+k);unspot();if(hub){hub.remove();hub=null}freeze();cur=k;held=false;shown=null;cap.textContent="";v.src=blob[k]||BASE+k+".mp4";v.load();v.currentTime=0;play();
+function open(k){log("play_"+k);unspot();if(hub){hub.remove();hub=null}freeze();cur=k;held=false;shown=null;cap.textContent="";v.src=blob[k]||VID+k+".mp4";v.load();v.currentTime=0;play();
  var done=function(){snap.classList.remove("on")};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(done);else v.addEventListener("playing",done,{once:true});icons()}
 function hear(){heard=true;v.muted=false;v.volume=1}
 /* the tap inside the film */
@@ -48,7 +50,7 @@ function showHub(end){unspot();v.pause();if(hub)hub.remove();cap.textContent="";
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-go]");if(!a)return;log("go_"+a.dataset.go);
  /* the website opens its own Book a meeting step from data-fb-meet (meet.js); where that step is missing, say what the button does */
  if(a.dataset.go==="film_meet"){if(document.getElementById("demo")){v.pause();try{window.fbYours.need("expert")}catch(x){}}else{e.preventDefault();var n=a.parentNode.querySelector("p");n.textContent="On fullbackapp.com this opens Book a meeting: your number, four quick questions, then you pick a time.";n.className="pv"}}});
-var busy=false;function ahead(L){if(busy)return;var k=L.filter(function(x){return!blob[x]})[0];if(!k)return;busy=true;fetch(BASE+k+".mp4").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){blob[k]=URL.createObjectURL(b);busy=false;ahead(L)}).catch(function(){busy=false})}
+var busy=false;function ahead(L){if(busy)return;var k=L.filter(function(x){return!blob[x]})[0];if(!k)return;busy=true;fetch(VID+k+".mp4").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){blob[k]=URL.createObjectURL(b);busy=false;ahead(L)}).catch(function(){busy=false})}
 /* controls */
 cov.onclick=function(){if(v.paused)return play();if(!heard){hear();if(cur==="open"&&v.currentTime>1)v.currentTime=0;play();return icons()}v.pause()};
 bp.onclick=function(){if(hub)return open(cur||"open");if(spot)return spot.click();v.paused?play():v.pause()};
@@ -57,10 +59,10 @@ cc.onclick=function(){showCC=!showCC;cc.setAttribute("aria-pressed",showCC);cc.c
 all.onclick=function(){showHub()};
 ["play","pause","volumechange"].forEach(function(e){v.addEventListener(e,icons)});
 /* a film that can't play from memory is played from its file */
-v.addEventListener("error",function(){if(blob[cur]){blob={};busy=true;v.src=BASE+cur+".mp4";v.load();play()}});
+v.addEventListener("error",function(){if(blob[cur]){blob={};busy=true;v.src=VID+cur+".mp4";v.load();play()}});
 v.addEventListener("ended",function(){if(cur!=="open")seen[cur]=1;showHub(cur)});
 (function tick(){var t=v.currentTime,f=F[cur];if(f&&!hub){if(f.hold&&!held&&!v.paused&&t>=f.hold-.03&&t<f.hold+.5)stopHere();words(t);pr.firstChild.style.width=Math.min(100,t/f.T*100)+"%"}requestAnimationFrame(tick)})();
-cur="open";v.src=BASE+"open.mp4";icons();
+cur="open";v.src=VID+"open.mp4";icons();
 if(!calm){if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!user&&!hub&&!spot&&v.paused&&cur==="open"&&!v.ended)play()}else if(!v.paused)v.pause()})},{threshold:.3});io.observe(st)}else play()}
 v.addEventListener("pause",function(){if(!v.ended&&document.visibilityState==="visible")user=cur==="open"&&heard});
 window.__cf={v:v,open:open,hub:showHub};
