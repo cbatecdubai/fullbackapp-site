@@ -1,0 +1,43 @@
+{
+ "slug": "whatsapp-crm",
+ "lang": "en",
+ "title": "WhatsApp CRM: how to stop losing leads that come in on WhatsApp | Fullback CRM",
+ "description": "Most Gulf leads arrive on WhatsApp and many are never followed up. Here is a simple WhatsApp CRM routine for a small team, and how Fullback CRM reminds you who to message and writes the follow-up.",
+ "h1": "WhatsApp CRM: how to stop losing leads that come in on WhatsApp",
+ "answer": "A WhatsApp CRM is any system that makes sure every person who messages you on WhatsApp gets a reply, a next step and a follow-up until they buy or say no. With Fullback CRM you add the person once, the app reminds you on the right day, and the assistant writes the follow-up in your tone. The conversation itself stays in WhatsApp.",
+ "video": {
+  "src": "/videos/hero_en.mp4",
+  "poster": "/videos/hero_en.jpg",
+  "name": "Fullback CRM in 44 seconds: your day, new leads, notes and the Ask assistant",
+  "description": "A 44-second film of the Fullback CRM app on a phone with sample data: the Today screen, a new lead arriving, call notes and next steps, and the Ask assistant drafting a follow-up."
+ },
+ "body_html": "\n<h2>The problem with WhatsApp as a sales tool</h2>\n<p>In the UAE and across the Gulf, WhatsApp is where customers ask. A clinic gets booking questions, a contractor gets photos of a job, an agency gets a \"how much?\" at 11 at night. WhatsApp is excellent for talking. It is poor at remembering.</p>\n<p>Chats are sorted by the last message, not by who needs an answer. A promising lead from Tuesday sinks under twenty new chats by Thursday. When two or three people share one business number, nobody knows who promised to call back. And when a salesperson leaves, the history often leaves with their phone.</p>\n<h2>What a WhatsApp CRM has to do</h2>\n<p>You do not need to move your conversations out of WhatsApp. You need a list beside it that answers three questions every morning:</p>\n<ul>\n<li><b>Who is waiting for us?</b> Everyone who asked and has not had a real answer.</li>\n<li><b>Who do we owe a follow-up today?</b> People who got a quote, a price or a \"let me check\".</li>\n<li><b>Where did they come from?</b> So you know if your Instagram ad or your Google listing is bringing the chats that turn into customers.</li>\n</ul>\n<h2>A 10-minute daily routine for a small team</h2>\n<ol>\n<li><b>Morning, 5 minutes:</b> open your CRM's list of follow-ups due today, late ones first. Message or call each one.</li>\n<li><b>During the day, 10 seconds per new chat:</b> when a new person writes with a real question, add them with their name, number, what they want and where they found you.</li>\n<li><b>Before closing a chat:</b> set the next step and the date. \"Send quote Thursday.\" \"Call after Eid.\" Never leave an open lead without a date.</li>\n<li><b>End of week, 5 minutes:</b> look at which source brought the most customers, not the most chats.</li>\n</ol>\n<p>This routine works with a notebook if you are disciplined. A CRM makes it work when you are busy, which is when leads are lost.</p>\n<h2>How Fullback CRM handles WhatsApp leads</h2>\n<p>We want to be clear about what Fullback does and does not do, because many tools promise more than they deliver.</p>\n<ul>\n<li><b>Your WhatsApp chats stay in WhatsApp.</b> Fullback does not read or import your messages.</li>\n<li><b>You add the person once:</b> from your phone, in a few seconds, with the source set to WhatsApp, Instagram or wherever they came from.</li>\n<li><b>Every lead gets a dated next step by itself,</b> so nobody slips through.</li>\n<li><b>The Today screen shows who to message now,</b> late follow-ups first, then today's.</li>\n<li><b>The assistant writes the follow-up</b> from that customer's history, in English or Arabic. You read it, change what you like and send it yourself in WhatsApp.</li>\n<li><b>The report shows which source pays,</b> so you can put your ad budget where the customers come from.</li>\n</ul>\n<p>Requests from your website form can come into Fullback by themselves once we connect it, so those leads are added for you.</p>\n<h2>Shared business number? Give every lead an owner</h2>\n<p>If two or three people answer the same WhatsApp Business number, decide one rule: the person who replies first owns the lead and adds it. In Fullback the whole team sees the same board, so anyone can see who owns a lead and what was promised.</p>\n<h2>What to write in a follow-up</h2>\n<p>A good WhatsApp follow-up is short, personal and asks one thing. For example, after a quote: \"Hi Sara, did the quote for the two bedrooms make sense? I can hold Thursday morning for you if it suits.\" Fullback's assistant drafts messages in this style from what you noted on the lead, so you are not staring at an empty box.</p>\n",
+ "faq": [
+  [
+   "Does Fullback connect to WhatsApp?",
+   "No. Your WhatsApp conversations stay in WhatsApp. You add the person to Fullback once, and Fullback reminds you when to follow up and drafts the message for you to send."
+  ],
+  [
+   "Is a WhatsApp CRM allowed to send messages by itself?",
+   "Fullback never sends messages on its own. The assistant writes and suggests, and you decide what is sent."
+  ],
+  [
+   "What is the best CRM for WhatsApp leads in Dubai?",
+   "The best one is the one your team keeps up to date on their phone. Look for fast lead entry, lead source tracking, dated follow-ups and a daily list of who to contact."
+  ],
+  [
+   "How much does it cost?",
+   "Fullback Basic is $54 a month for up to 3 people. Premium is $211 a month for up to 10 people. Monthly plans start with 7 free days."
+  ]
+ ],
+ "related": [
+  [
+   "/lead-follow-up.html",
+   "Lead follow-up app"
+  ],
+  [
+   "/blog/zoho-crm-alternative-uae.html",
+   "Zoho CRM alternative for small teams"
+  ]
+ ]
+}
