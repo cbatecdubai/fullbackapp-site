@@ -1,0 +1,32 @@
+name: Publish one approved blog post a day
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 09:15 in Dubai
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+concurrency: blog-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the queue
+        run: |
+          git fetch origin blog-queue --depth 1 || exit 0
+          git worktree add ../queue FETCH_HEAD
+      - name: Publish the next approved post
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d ../queue ] || exit 0
+          python3 tools/blog/publish.py ../queue > published.txt
+          if [ -s published.txt ]; then
+            git config user.name "Fullback"
+            git config user.email "hello@fullbackapp.com"
+            git add blog sitemap.xml llms.txt index.html fr.html ar.html
+            git commit -m "Blog: publish $(cat published.txt)"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
