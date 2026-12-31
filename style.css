@@ -232,3 +232,10 @@ summary{min-height:44px;align-items:center}
 .art .bitem{padding:18px 0;border-bottom:1px solid #e3e7ee}.art .bitem h2{font-size:22px;margin:0 0 4px}.art .bitem h2 a{color:inherit;text-decoration:none}
 [dir=rtl] .art ul,[dir=rtl] .art ol{padding-left:0;padding-right:22px}
 [dir=rtl] .answer{border-left:0;padding-left:0;border-right:3px solid var(--gold);padding-right:18px}
+/* add-ons (31 Dec 2026) */
+.addons{margin:34px 0 10px;padding:22px;border-radius:18px;background:#fff;border:1px solid #e3e7ee}
+.addons .adh{font-size:22px;margin:0 0 4px}.addons>.small{margin:0 0 12px;color:var(--mute)}
+.addon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #eef1f5}
+.addon h3{font-size:17px;margin:0 0 2px}.addon p{margin:0;font-size:15px;color:var(--mute)}
+.addon .ap{display:flex;align-items:center;gap:10px;white-space:nowrap}.addon .ap .btn{padding:8px 16px}
+@media(max-width:560px){.addon{grid-template-columns:1fr}.addon .ap{justify-content:space-between}}

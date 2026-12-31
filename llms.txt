@@ -11,6 +11,9 @@ Fullback CRM is a customer and sales app. It is not related to Zinstall FullBack
 - [Real estate CRM app](https://fullbackapp.com/real-estate-crm.html): lead sources, viewings, pipeline for agents and agencies
 - [Lead follow-up app](https://fullbackapp.com/lead-follow-up.html): fast first reply and dated next steps on every lead
 
+## Add-ons (monthly, on top of Basic or Premium, USD)
+- Invoicing with UAE VAT $29, Stock and buying $39, Team (employees, leave, attendance, expenses) $29, Shop till (point of sale) $49, Online store $49, Projects and timesheets $19, Helpdesk $19. Sold through Paddle.com and switched on in the customer's workspace within one working day.
+
 ## Policies
 - [Terms and Conditions](https://fullbackapp.com/terms.html)
 - [Refund Policy](https://fullbackapp.com/refund.html)
