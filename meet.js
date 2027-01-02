@@ -1,7 +1,7 @@
 /* Book a meeting with Daly (25 Dec 2026). A visitor who wants to talk first leaves a number, answers four questions, and only
    then sees the calendar. Daly's rule: the calendar opens for a real need, an owner or a team of 2 or more, a business email or
    website, and a yes to paying. Everyone else keeps the app link and the 7 free days, and is never told "no".
-   English and French. Works with demo-form-8.js: it says "fb:sent" when the number is in, and listens to "fb:meet".
+   English, French and Arabic. Works with demo-form-8.js: it says "fb:sent" when the number is in, and listens to "fb:meet".
    The answers travel as visit events (visit.js) under the same visit id that is written on the lead. */
 (function(){
 var d=document,L=(d.documentElement.lang||"en").slice(0,2).toLowerCase(),MEET="https://calendly.com/cbatec/meeting";
@@ -24,7 +24,17 @@ fr:{form:{title:"Parlez à Daly avant de commencer",line:"Laissez votre numéro,
   pay:["Fullback est à partir de 54 $ par mois. S’il convient à votre entreprise, êtes-vous prêt à démarrer ?",["yes","Oui"],["no","Pas maintenant"]],
   ok:"Choisissez un créneau avec Daly",okl:"Vous parcourez Fullback ensemble, avec votre entreprise comme exemple.",okb:"Voir les créneaux",
   start:"Vous pouvez commencer maintenant",startl:"Les formules mensuelles commencent par 7 jours gratuits. Annulez avant le 8e jour et vous ne payez rien.",startb:"Voir les tarifs",
-  no:"Merci, c’est noté.",nol:"Le lien de l’application arrive sur WhatsApp, et vous pouvez y poser vos questions."}}[L];
+  no:"Merci, c’est noté.",nol:"Le lien de l’application arrive sur WhatsApp, et vous pouvez y poser vos questions."},
+ar:{form:{title:"تكلّم مع Daly قبل ما تبدأ",line:"اكتب رقمك وجاوب على أربعة أسئلة سريعة. وإذا كان Fullback يناسب شركتك، تختار الموعد من هنا. ونرسل لك أيضاً رابط التطبيق على واتساب، ونرد على أسئلتك هناك.",send:"التالي"},
+  book:"تفضّل نشرح لك التطبيق أولاً؟",bookl:"تجتمع مع Daly من إدارة Fullback. جاوب على أربعة أسئلة سريعة، وإذا كان يناسب شركتك تختار الموعد.",go:"احجز اجتماعاً",skip:"لا، شكراً",
+  s:"سؤال ",of:" من 4",
+  need:["كيف تبي Fullback يساعدك؟",["followups","متابعة عملائي"],["team","متابعة شغل فريقي"],["both","الاثنين معاً"],["look","أتصفّح فقط"]],
+  who:["أي وصف ينطبق عليك؟",["owner","أنا صاحب الشركة أو مديرها"],["team","نحن فريق من شخصين أو أكثر"],["other","غير ذلك"]],
+  web:["ما إيميل شركتك أو موقعها؟","name@company.com","التالي","ما عندي إيميل ولا موقع للشركة","اكتب إيميل الشركة أو موقعها، مثل company.com."],
+  pay:["سعر Fullback يبدأ من 54 دولار شهرياً. إذا ناسب شركتك، هل أنت جاهز تبدأ؟",["yes","نعم"],["no","ليس الآن"]],
+  ok:"اختر موعدك مع Daly",okl:"تتعرّفون على Fullback معاً، والمثال شركتك أنت.",okb:"شوف المواعيد المتاحة",
+  start:"تقدر تبدأ الآن",startl:"الباقات الشهرية تبدأ بـ 7 أيام مجاناً. ألغِ قبل اليوم الثامن وما تدفع شيئاً.",startb:"شوف الباقات",
+  no:"شكراً لك، وصلتنا إجاباتك.",nol:"رابط التطبيق يصلك على واتساب، وتقدر تسألنا هناك عن أي شيء."}}[L];
 if(!T)return;
 var FREE=/^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|gmx|proton|protonmail|orange|wanadoo|free|sfr|neuf|laposte|bbox|numericable|skynet|bluewin|videotron)\./;
 var asked=false;
@@ -39,7 +49,9 @@ function gate(host){
   var g=el("div","fbm"),A={};g.setAttribute("role","group");host.insertBefore(g,asked?host.querySelector(".fbd-done"):null);
   function screen(h,l){
     g.textContent="";if(l)g.appendChild(el("p","fbm-l",l));
-    var t=el("h3","",h);t.tabIndex=-1;g.appendChild(t);var o=el("div","fbm-o");g.appendChild(o);t.focus({preventScroll:true});return o;
+    var t=el("h3","",h);t.tabIndex=-1;g.appendChild(t);var o=el("div","fbm-o");g.appendChild(o);t.focus({preventScroll:true});
+    /* a shorter screen can leave the next question above the view, under the page header */
+    if(L==="ar")setTimeout(function(){var y=t.getBoundingClientRect();if(y.top<90||y.bottom>innerHeight)g.scrollIntoView({block:"center"})},0);return o;
   }
   function button(o,x,main,f){var b=el("button","fbm-b"+(main?" fbm-m":""),x);b.type="button";b.addEventListener("click",f);o.appendChild(b);return b}
   function link(o,x,href){var a=el("a","fbm-b fbm-m",x);a.href=href;o.appendChild(a);return a}
@@ -49,7 +61,7 @@ function gate(host){
   }
   function web(){
     var q=T.web,o=screen(q[0],T.s+3+T.of),i=el("input"),e=el("p","fbd-err");
-    i.type="text";i.maxLength=120;i.placeholder=q[1];i.setAttribute("aria-label",q[0]);i.autocapitalize="none";i.spellcheck=false;i.inputMode="email";
+    i.type="text";i.maxLength=120;i.placeholder=q[1];i.setAttribute("aria-label",q[0]);i.autocapitalize="none";i.spellcheck=false;i.inputMode="email";if(L==="ar")i.dir="ltr";
     e.setAttribute("role","alert");e.hidden=true;o.appendChild(i);
     function go(){
       var v=i.value.trim().toLowerCase(),m=/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/.exec(v),site=/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/.test(v);
